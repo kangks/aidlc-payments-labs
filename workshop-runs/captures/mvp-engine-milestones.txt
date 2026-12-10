@@ -1,0 +1,44 @@
+STAGE_STARTED | Stage=workspace-scaffold
+STAGE_STARTED | Stage=workspace-detection
+STAGE_STARTED | Stage=state-init
+STAGE_STARTED | Stage=intent-capture
+GATE_APPROVED | Stage=intent-capture | Person Reply=Approve
+STAGE_STARTED | Stage=feasibility
+GATE_APPROVED | Stage=feasibility | Person Reply=Approve
+STAGE_STARTED | Stage=scope-definition
+GATE_APPROVED | Stage=scope-definition | Person Reply=Approve
+STAGE_STARTED | Stage=rough-mockups
+GATE_APPROVED | Stage=rough-mockups | Person Reply=Approve
+STAGE_STARTED | Stage=practices-discovery
+GATE_APPROVED | Stage=practices-discovery | Person Reply=Approve
+STAGE_STARTED | Stage=requirements-analysis
+GATE_REJECTED | Stage=requirements-analysis | Feedback=Request Changes: Record a restart check using the same SQLite file and assert newest-first ordering.
+GATE_APPROVED | Stage=requirements-analysis | Person Reply=Approve
+STAGE_STARTED | Stage=user-stories
+GATE_APPROVED | Stage=user-stories | Person Reply=Approve
+STAGE_STARTED | Stage=refined-mockups
+GATE_APPROVED | Stage=refined-mockups | Person Reply=Approve
+STAGE_STARTED | Stage=domain-design
+GATE_APPROVED | Stage=domain-design | Person Reply=Approve
+STAGE_STARTED | Stage=units-generation
+GATE_APPROVED | Stage=units-generation | Person Reply=Approve
+STAGE_STARTED | Stage=contract-design
+GATE_APPROVED | Stage=contract-design | Person Reply=Approve
+STAGE_STARTED | Stage=delivery-planning
+GATE_APPROVED | Stage=delivery-planning | Person Reply=Approve
+STAGE_STARTED | Stage=functional-design
+GATE_APPROVED | Stage=code-generation | Unit=task-timer | Person Reply=Approve
+GATE_APPROVED | Stage=functional-design
+STAGE_STARTED | Stage=nfr-requirements
+GATE_APPROVED | Stage=nfr-requirements
+STAGE_STARTED | Stage=nfr-design
+GATE_APPROVED | Stage=nfr-design
+STAGE_STARTED | Stage=infrastructure-design
+GATE_APPROVED | Stage=infrastructure-design
+STAGE_STARTED | Stage=code-generation
+GATE_APPROVED | Stage=code-generation
+STAGE_STARTED | Stage=build-and-test
+GATE_APPROVED | Stage=build-and-test | Person Reply=Review each checkpoint\nApprove
+STAGE_STARTED | Stage=ci-pipeline
+GATE_APPROVED | Stage=ci-pipeline | Person Reply=Approve
+WORKFLOW_COMPLETED

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "762920a6ab752d1a74ce579b9763ddac84e140f49524df1c2427cf34feaefd1b",
+  "stage": "functional-design",
+  "unit": "task-timer",
+  "workflow": null,
+  "attempt": "WORKFLOW_STARTED:2026-12-06T22:54:58Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:0",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/construction/task-timer/functional-design/functional-design-questions.md",
+  "questions_sha256": "6c42233e01da7430947c8e2e181ac04a032a02272d044c9d1451713c28d316c0",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:57:12Z"
+}

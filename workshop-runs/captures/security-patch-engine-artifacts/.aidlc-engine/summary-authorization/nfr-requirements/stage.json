@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "c022f0c87e587fb55981657368250c58f2ce04ed0f6aebe8bf00b613c15cbbd8",
+  "stage": "nfr-requirements",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:58:15Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-npCleL/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:117",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/construction/nfr-requirements/nfr-requirements-questions.md",
+  "questions_sha256": "5c5d59f8db66e220923534cb74bebd358b04f31cde6964ce76095bea49ab1cdc",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:58:21Z"
+}

@@ -1,0 +1,1 @@
+/aidlc mvp Build Task Timer, a single-user local web app using plain HTML/JS, Node.js 24 and built-in SQLite. Start, stop and view persisted session history. Keep to one thin end-to-end Unit for this lab. Start the workflow and wait at each real human decision. Use only this lab directory and loopback. No cloud, external services, or secrets.

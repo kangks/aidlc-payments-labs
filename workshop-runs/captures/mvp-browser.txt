@@ -1,0 +1,42 @@
+$ PORT=3190 TIMER_DATABASE="$(mktemp -d)/browser.sqlite" npm start
+Task Timer at http://127.0.0.1:3190
+
+$ ego-browser nodejs
+[p1 "Task Timer" | space "Merchante Task Timer smoke check"(5): 1 managed, 0 untracked — p1* "Task Timer"]
+root
+  container
+    heading
+      text "Task Timer"
+    status
+      text "Timer is idle"
+    paragraph "Elapsed time"
+      text "00:00:00"
+    button [ref=1, loc=role:button[name="Start"]]
+      text "Start"
+    button [ref=2, loc=role:button[name="Stop"]]
+      text "Stop"
+    heading
+      text "Session history"
+    paragraph
+      text "No completed sessions yet."
+
+$ ego-browser nodejs
+After reload, the session is active.
+[p1 "Task Timer" | space "Merchante Task Timer smoke check"(5): 1 managed, 0 untracked — p1* "Task Timer"]
+root
+  container
+    heading
+      text "Task Timer"
+    status
+      text "Timer is idle"
+    paragraph "Elapsed time"
+      text "00:00:00"
+    button [ref=3, loc=role:button[name="Start"]]
+      text "Start"
+    button [ref=4, loc=role:button[name="Stop"]]
+      text "Stop"
+    heading
+      text "Session history"
+    ordered_list
+      list_item
+        text "07/12/2026, 06:52:41 · 00:00:00"

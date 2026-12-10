@@ -1,0 +1,35 @@
+bun test v1.3.11 (af24e281)
+
+tests/integration/t-scope-run-security-patch.test.ts:
+765 |  */
+766 | export function setupIntegrationProject(
+767 |   opts: IntegrationProjectOptions = {},
+768 | ): string {
+769 |   const proj = createTestProject();
+770 |   cpSync(AIDLC_SRC, join(proj, ".claude"), { recursive: true });
+        ^
+error: ENOENT: no such file or directory, lstat '/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/dist/claude/.claude'
+      at setupIntegrationProject (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/fixtures.ts:770:3)
+      at createScopeProject (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:512:16)
+      at runScope (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:1957:46)
+      at <anonymous> (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:2098:19)
+(fail) the security-patch scope, from the person's first request to done > runs its stages, asks the person at every gate, keeps its switches, and ends done [2.87ms]
+
+tests/integration/t-scope-run-mvp.test.ts:
+765 |  */
+766 | export function setupIntegrationProject(
+767 |   opts: IntegrationProjectOptions = {},
+768 | ): string {
+769 |   const proj = createTestProject();
+770 |   cpSync(AIDLC_SRC, join(proj, ".claude"), { recursive: true });
+        ^
+error: ENOENT: no such file or directory, lstat '/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/dist/claude/.claude'
+      at setupIntegrationProject (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/fixtures.ts:770:3)
+      at createScopeProject (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:512:16)
+      at runScope (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:1957:46)
+      at <anonymous> (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:2098:19)
+(fail) the mvp scope, from the person's first request to done > runs its stages, asks the person at every gate, keeps its switches, and ends done [1.96ms]
+
+ 0 pass
+ 2 fail
+Ran 2 tests across 2 files. [70.00ms]

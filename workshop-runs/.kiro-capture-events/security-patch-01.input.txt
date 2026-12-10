@@ -1,0 +1,1 @@
+/aidlc security-patch Harden the existing Merchante status app locally. Set X-Content-Type-Options to nosniff app-wide and remove the X-Powered-By header. Preserve /health and /about contracts and add defensive header regression assertions. No dependency changes. Local rehearsed deployment and rollback only. Use this lab directory and loopback. Wait at each real human decision.

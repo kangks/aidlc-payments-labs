@@ -1,0 +1,33 @@
++zsh:7> kiro-cli --version
+kiro-cli 3.8.2
++zsh:7> aidlc --version
+aidlc 2.11.4 (runtime 2.11.4)
++zsh:7> node --version
+v26.13.1
++zsh:7> cd workshop-runs/kiro-check
++zsh:7> kiro-cli chat --v3 --no-interactive '--trust-tools=' 'Reply only with KIRO_OK. Do not call tools.'
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+KIRO_OK
++zsh:7> cd workshop-runs/kiro-check
++zsh:7> aidlc doctor
+AI-DLC doctor
+
+Machine
+  warn  Plugin marketplace: /Users/richardkang/.local/share/aidlc/plugins holds files AI-DLC did not write, so updates do not refresh it: "/Users/richardkang/.local/share/aidlc/plugins/.DS_Store", "/Users/richardkang/.local/share/aidlc/plugins/test-pro/.DS_Store"
+        fix: move them out, then run `aidlc use 2.11.4`
+  warn  Update: binary 2.11.4, latest known 2.11.4, checked 13 days ago
+        fix: run `aidlc update --check`
+  ok    9 checks passed
+
+Project (.kiro, Kiro)
+  ok    all 43 checks passed
+
+Framework integrity
+  ok    all 12 checks passed
+
+0 problems, 2 warnings.
+Warnings are advisory - if everything works, ignore them.
+Add --verbose to see every check.
++zsh:7> git -C aidlc-repo rev-parse HEAD
+00b1e0643dc0941570426d33b13ff68abfce81fb

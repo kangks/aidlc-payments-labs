@@ -1,0 +1,64 @@
++zsh:48> patch_red=+zsh:48> mktemp -d /tmp/merchante-reference-red.XXXXXX
++zsh:48> patch_red=/tmp/merchante-reference-red.oHAkNf 
++zsh:49> cp workshop-runs/fixtures/security-patch/package-lock.json workshop-runs/fixtures/security-patch/package.json workshop-runs/fixtures/security-patch/server.cjs /tmp/merchante-reference-red.oHAkNf/
++zsh:50> cp workshop-runs/reference/security-patch/server.test.cjs /tmp/merchante-reference-red.oHAkNf/
++zsh:51> cd /tmp/merchante-reference-red.oHAkNf
++zsh:51> npm ci --no-audit --no-fund
+
+added 68 packages in 427ms
++zsh:51> npm test
+npm notice run merchante-status-lab@1.0.0 test
+npm notice run node --test
+✔ health preserves status and JSON (23.693375ms)
+✔ about preserves status and HTML (3.377375ms)
+✖ /health sends hardened response headers (2.197958ms)
+✖ /about sends hardened response headers (1.504833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.102875
+
+✖ failing tests:
+
+test at server.test.cjs:32:3
+✖ /health sends hardened response headers (2.197958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'nosniff'
+  
+      at TestContext.<anonymous> (/private/tmp/merchante-reference-red.oHAkNf/server.test.cjs:34:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'nosniff',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at server.test.cjs:32:3
+✖ /about sends hardened response headers (1.504833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'nosniff'
+  
+      at TestContext.<anonymous> (/private/tmp/merchante-reference-red.oHAkNf/server.test.cjs:34:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'nosniff',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
++zsh:52> patch_red_status=1 
++zsh:53> set +x
+npm baseline replay exit code: 1

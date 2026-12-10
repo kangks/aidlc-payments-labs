@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "5795cfef35f121b9347ad87a7a9e0a90fe3e2302825527eabaacf4f02ba08024",
+  "stage": "delivery-planning",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:56:53Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:579",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/inception/delivery-planning/delivery-planning-questions.md",
+  "questions_sha256": "81476877f2a4f7566ed9c10d9af01cc054d19037c7ce0a592a0f5fc5c87fda92",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:56:58Z"
+}

@@ -1,0 +1,24 @@
+bun test v1.3.11 (af24e281)
+
+tests/integration/merchante-workshop-capture.test.ts:
+Scope security-patch, 249 real engine/hook calls, 22 scripted person turns, final done
+112 |   splitKiroCommandArgs: (raw: string) => string[];
+113 | } | undefined;
+114 | function isCommand(words: string): boolean {
+115 |   const text = words.trim();
+116 |   if (!/^[/$]aidlc(?:[-\s]|$)/i.test(text)) return false;
+117 |   entryReader ??= {
+                        ^
+TypeError: require() async module "/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/dist/claude/.claude/tools/aidlc-orchestrate.ts" is unsupported. use "await import()" instead.
+      at isCommand (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/person-turns.ts:117:19)
+      at <anonymous> (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/person-turns.ts:288:80)
+      at findIndex (1:11)
+      at unbackedDecisions (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/person-turns.ts:292:42)
+      at scopeRunProblems (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/harness/scope-run.ts:2032:36)
+      at <anonymous> (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/tests/integration/merchante-workshop-capture.test.ts:56:10)
+(fail) security-patch workshop context through the real engine with scripted actors [111620.15ms]
+
+ 0 pass
+ 1 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [111.94s]

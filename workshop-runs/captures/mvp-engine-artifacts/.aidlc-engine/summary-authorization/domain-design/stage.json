@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "1e4b183c808165c31bfd77936022505704e960c7e9f3b30519fbb825ae9a18a2",
+  "stage": "domain-design",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:56:24Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:435",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/inception/domain-design/domain-design-questions.md",
+  "questions_sha256": "8d89e4012863959141c0037bfd79a0c17c3c7768c8ba9feb297e05d330715782",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:56:29Z"
+}

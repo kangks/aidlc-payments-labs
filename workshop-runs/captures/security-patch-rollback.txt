@@ -1,0 +1,101 @@
++ git worktree add --detach /tmp/merchante-rollback-check.yIMeGV/baseline c84b849eaf7429bd320df40792dac6c2b8dd457b
+Preparing worktree (detached HEAD c84b849)
+HEAD is now at c84b849 Baseline status app
++ cd /tmp/merchante-rollback-check.yIMeGV/baseline
++ npm ci --no-audit --no-fund
+
+added 68 packages in 404ms
++ npm test
+npm notice run merchante-status-lab@1.0.0 test
+npm notice run node --test
+✔ health preserves status and JSON (25.985ms)
+✔ about preserves status and HTML (3.061708ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.846792
++ pids+=("$!")
++ cd /tmp/merchante-rollback-check.yIMeGV/baseline
++ PORT=3191
++ exec node server.cjs
++ pids+=("$!")
++ for port in 3192 3191
++ for i in '{1..50}'
++ curl -fsS -o /dev/null http://127.0.0.1:3192/health
++ cd /Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/workshop-runs/reference/security-patch
++ PORT=3192
++ exec node server.cjs
++ sleep 0.1
+Status lab at http://127.0.0.1:3191
+Status lab at http://127.0.0.1:3192
++ for i in '{1..50}'
++ curl -fsS -o /dev/null http://127.0.0.1:3192/health
++ break
++ for route in health about
++ curl -fsS -i http://127.0.0.1:3192/health
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Sun, 06 Dec 2026 22:52:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}+ printf '\n'
+
++ for route in health about
++ curl -fsS -i http://127.0.0.1:3192/about
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 29
+ETag: W/"1d-hWVOIKyhcBy76fTgNph3VsT/0KY"
+Date: Sun, 06 Dec 2026 22:52:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<h1>Merchante status lab</h1>+ printf '\n'
+
++ for port in 3192 3191
++ for i in '{1..50}'
++ curl -fsS -o /dev/null http://127.0.0.1:3191/health
++ break
++ for route in health about
++ curl -fsS -i http://127.0.0.1:3191/health
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Sun, 06 Dec 2026 22:52:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}+ printf '\n'
+
++ for route in health about
++ curl -fsS -i http://127.0.0.1:3191/about
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 29
+ETag: W/"1d-hWVOIKyhcBy76fTgNph3VsT/0KY"
+Date: Sun, 06 Dec 2026 22:52:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<h1>Merchante status lab</h1>+ printf '\n'
+
++ cleanup
++ for pid in '"${pids[@]}"'
++ kill 80798
++ for pid in '"${pids[@]}"'
++ kill 80799
++ git worktree remove /tmp/merchante-rollback-check.yIMeGV/baseline
+/tmp/merchante-rollback-check: line 8: 80798 Terminated: 15          ( cd "$roll/baseline" && PORT=3191 exec node server.cjs )
+/tmp/merchante-rollback-check: line 8: 80799 Terminated: 15          ( cd "$candidate" && PORT=3192 exec node server.cjs )

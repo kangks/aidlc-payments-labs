@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "23909172b34c5e23de3410cab1cf875ca69b2e3e0943eab0fe3c0629c1885dcf",
+  "stage": "ci-pipeline",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:58:51Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:907",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/construction/ci-pipeline/ci-pipeline-questions.md",
+  "questions_sha256": "680a674007fa1dc9de519f0d15a1e1fd80d5051eacd09c39c280f747f7b0767f",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:58:57Z"
+}

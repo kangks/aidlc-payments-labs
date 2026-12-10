@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "81bccbce6454745b0cd6467bd4995790523fa54df2e9ef06d1b9e9330fbea096",
+  "stage": "feasibility",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:55:09Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:64",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/ideation/feasibility/feasibility-questions.md",
+  "questions_sha256": "5b6cee4312d6e2d1a4e2135f9232c837447fae9343e3a2e3380468332ec6bafb",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:55:14Z"
+}

@@ -1,0 +1,13 @@
++zsh:286> npm test
+npm notice run merchante-task-timer-lab@1.0.0 test
+npm notice run node --test
+✔ serves the timer page and client code (31.46925ms)
+✔ persists active and completed sessions across restart, with stable newest-first history (17.868292ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.881125

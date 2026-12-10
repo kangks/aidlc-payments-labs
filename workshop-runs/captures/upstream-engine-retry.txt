@@ -1,0 +1,30 @@
++zsh:1> bun install --frozen-lockfile
+bun install v1.3.11 (af24e281)
+
++ @anthropic-ai/claude-agent-sdk@0.3.158
++ @biomejs/biome@2.4.16
++ @xterm/headless@6.0.0
++ bun-types@1.3.14
++ eslint@10.11.0
++ smol-toml@1.9.1
++ typescript@6.0.3
+
+177 packages installed [7.73s]
++zsh:1> bun scripts/package.ts
+1912 |     if (out !== s) writeFileSync(p, out);
+1913 |   }
+1914 | }
+1915 | 
+1916 | function loadManifest(name: string): HarnessManifest {
+1917 |   const mod = require(join(HARNESS_ROOT, name, "manifest.ts")) as { default: HarnessManifest };
+                     ^
+TypeError: require() async module "/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/harness/kiro-ide/manifest.ts" is unsupported. use "await import()" instead.
+      at loadManifest (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:1917:15)
+      at pluginTargets (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:2065:22)
+      at emitPluginAuthoringData (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:859:23)
+      at buildTree (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:1065:3)
+      at writeHarness (/Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:1932:3)
+      at /Users/richardkang/Documents/customers/omise/trainings/ai-dlc-merchante/aidlc-repo/scripts/package.ts:2326:5
+      at loadAndEvaluateModule (2:1)
+
+Bun v1.3.11 (macOS arm64)

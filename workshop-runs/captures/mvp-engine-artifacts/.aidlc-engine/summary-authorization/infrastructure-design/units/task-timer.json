@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "1d0727266da679fcd508e5e3d482077f9563bc5da6e05a1617f01183ee15923f",
+  "stage": "infrastructure-design",
+  "unit": "task-timer",
+  "workflow": null,
+  "attempt": "WORKFLOW_STARTED:2026-12-06T22:54:58Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:0",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/construction/task-timer/infrastructure-design/infrastructure-design-questions.md",
+  "questions_sha256": "4e080b0b5670f313d22d08ecebf6855bdfa854aacc551818f5723bb4ec3dfcb4",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:57:39Z"
+}

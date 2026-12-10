@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "id": "b23f2dc8-1737-473d-bad1-891911e036b5",
+  "kind": "skeleton",
+  "unit": "task-timer",
+  "fingerprint": "sha256:1a14a174ef0e9b3c5416724ad28f350e890ae5d77fbdfadee314a429ad966d48",
+  "command_sha256": "78bf4384caa6528992e7c4f9eede0ce0f2b1de9532fcee8a09818e0d137f1cab",
+  "command_label": "bun test test/",
+  "started_at": "2026-12-06T22:58:02.431Z",
+  "finished_at": "2026-12-06T22:58:04.190Z",
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout_bytes": 28,
+  "stderr_bytes": 123,
+  "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+  "stderr_sha256": "ec12cd85cf1ec5774c3e46e9b4629b2239013712c3540350f7b060289886c312",
+  "stdout_tail": "bun test v1.4.5 (a7733435c)\n",
+  "stderr_tail": "\ntest/task-timer.test.ts:\n(pass) task-timer [0.25ms]\n\n 1 pass\n 0 fail\n 1 expect() calls\nRan 1 test across 1 file. [6.00ms]\n",
+  "evidence_unchanged": true,
+  "verified": true
+}

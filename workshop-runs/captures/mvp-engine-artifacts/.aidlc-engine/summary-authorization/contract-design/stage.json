@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "f314bd89d0577476bc9b3b14ed0dfa5730cdde04075b12689ba06204737cd699",
+  "stage": "contract-design",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:56:44Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:542",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/inception/contract-design/contract-design-questions.md",
+  "questions_sha256": "a1e17f94985fd04ff34c377a5fb21a701ca896e0e7fa050c8547bbc076d4997d",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:56:49Z"
+}

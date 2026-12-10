@@ -1,0 +1,1 @@
+Approve. The API and QA records now pin both observed baseline route contracts and header states to our unchanged source commit. The 404 observation remains outside the two-route measurement; carry app-wide header application into the requirements and preserve /health and /about. Proceed to Requirements Analysis and pause at its first human question.

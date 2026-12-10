@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stage": "nfr-requirements",
+  "unit": null,
+  "workflow": null,
+  "attempt": "c0ba4a7c1299b25a",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:9e01190495af6cb0a3132c049dabecf8",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:39c62dfdad66cd2ca8e876b1676208d6a166846762fa6688f82b0b5af2f68dd0",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [],
+  "derived_findings": [],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-01-01T00:00:00Z\n**Iteration:** 1\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n\n### Summary\n\nReady.\n",
+  "recorded_at": "2026-12-06T22:55:39Z"
+}

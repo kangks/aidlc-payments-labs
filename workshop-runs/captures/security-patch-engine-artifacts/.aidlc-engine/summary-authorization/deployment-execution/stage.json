@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "eb330e66feef1bc794b2f0a6ab69181c94fc127e7256cc4c0348f1ab13bf8ee7",
+  "stage": "deployment-execution",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:59:01Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-npCleL/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:325",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/operation/deployment-execution/deployment-execution-questions.md",
+  "questions_sha256": "e2ea2aff1e32945bcbde9f99d9a62578268cf0f765fa5d3ae29fcadc1ffb10dd",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:59:06Z"
+}

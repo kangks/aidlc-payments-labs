@@ -1,0 +1,26 @@
+# MacOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Temporary files
+*.tmp
+*.temp
+.env.local
+
+# AI-DLC workspace files (from workshop execution)
+aidlc/
+
+# Workshop execution artifacts
+workshop-runs/*/node_modules/
+workshop-runs/*/package-lock.json
+workshop-runs/mvp/.git/
+workshop-runs/security-patch/.git/
+workshop-runs/kiro-check/.git/
+
+# Temp directories from workshop execution
+/var/
+aidlc-repo/

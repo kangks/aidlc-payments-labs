@@ -1,0 +1,1 @@
+Approve. R-01 through R-05 are resolved. Accept R-06 as a documentation note since the two cases are already explicitly carried forward. Resolve R-07 in Requirements Analysis by naming passing test output with coverage and the restart demo checklist as QA evidence. Continue to Feasibility & Constraints and pause at its first prompt.

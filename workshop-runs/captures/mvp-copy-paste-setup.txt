@@ -1,0 +1,18 @@
++zsh:3> shell_mvp_lab=+zsh:3> mktemp -d /var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T//merchante-mvp-check.XXXXXX
++zsh:3> shell_mvp_lab=/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T//merchante-mvp-check.z5FpGU 
++zsh:4> cd /var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T//merchante-mvp-check.z5FpGU
++zsh:5> git init -b main
+Initialized empty Git repository in /private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/merchante-mvp-check.z5FpGU/.git/
++zsh:6> git -c 'user.name=Workshop' -c 'user.email=workshop@example.invalid' commit --allow-empty -m 'Initialize Task Timer lab'
+[main (root-commit) 70aa6f4] Initialize Task Timer lab
++zsh:7> aidlc config --harness kiro --yes
+configured /private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/merchante-mvp-check.z5FpGU for Kiro 2.11.4; next: start `kiro-cli --v3` in the project; if Kiro asks whether you trust this workspace and you know what is in this folder, choose "Trust, continue"; then run `/aidlc --doctor` (in Kiro IDE, open this project instead; if the Restricted Mode banner shows at the top of the window and you know what is in this folder, select Manage on it, then Trust; run `Developer: Reload Window` from the Command Palette (Ctrl+Shift+P, or Cmd+Shift+P on macOS), choose the aidlc agent in the chat panel's agent picker, then run `/aidlc --doctor`)
++zsh:8> aidlc engine workspace detect
+Project type: Greenfield
+Languages: Unknown
+Frameworks: Unknown
+Build system: Unknown
+Scopes dir: /private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/merchante-mvp-check.z5FpGU/.kiro/scopes
+Scope grid: /private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/merchante-mvp-check.z5FpGU/.kiro/tools/data/scope-grid.json
+Proposal file: aidlc/spaces/default/intents/.aidlc-engine/composer-proposal.json
+Valid scopes: bugfix, classic, enterprise, express, feature, infra, mvp, poc, refactor, security-patch, workshop

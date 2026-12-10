@@ -1,0 +1,18 @@
++zsh:287> npm ci --no-audit --no-fund
+
+added 68 packages in 442ms
++zsh:287> npm test
+npm notice run merchante-status-lab@1.0.0 test
+npm notice run node --test
+✔ health preserves status and JSON (25.512584ms)
+✔ about preserves status and HTML (3.351709ms)
+✔ /health sends hardened response headers (1.046833ms)
+✔ /about sends hardened response headers (1.315791ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.251833

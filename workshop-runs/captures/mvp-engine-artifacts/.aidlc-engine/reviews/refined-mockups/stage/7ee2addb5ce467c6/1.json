@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stage": "refined-mockups",
+  "unit": null,
+  "workflow": null,
+  "attempt": "7ee2addb5ce467c6",
+  "iteration": 1,
+  "reviewer": "aidlc-product-lead-agent",
+  "verdict": "READY",
+  "request_id": "review:1e494f46f8f1c15024d93a2739457e55",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:45c4cb0a13a93bc0e79a063ecd72e14199e7d434159e893c0c11fc09f09cfe94",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [],
+  "derived_findings": [],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-product-lead-agent\n**Date:** 2026-01-01T00:00:00Z\n**Iteration:** 1\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n\n### Summary\n\nReady.\n",
+  "recorded_at": "2026-12-06T22:56:21Z"
+}

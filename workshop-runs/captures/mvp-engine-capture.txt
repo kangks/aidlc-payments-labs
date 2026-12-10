@@ -1,0 +1,10 @@
+bun test v1.4.5 (a7733435c)
+
+tests/integration/merchante-workshop-capture.test.ts:
+Scope mvp, 693 real engine/hook calls, 71 scripted person turns, final done
+(pass) mvp workshop context through the real engine with scripted actors [250136.38ms]
+
+ 1 pass
+ 0 fail
+ 3 expect() calls
+Ran 1 test across 1 file. [250.29s]

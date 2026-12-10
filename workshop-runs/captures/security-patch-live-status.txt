@@ -1,0 +1,28 @@
+$ aidlc engine status
+AI-DLC Workflow Status
+==============================
+Project:        Harden the existing Merchante status app locally. Set X-Content-Type-Options to nosniff app-wide and remove the X-Powered-By header. Preserve /health and /about contracts and add defensive header regression assertions. No dependency changes. Local rehearsed deployment and rollback only. Use this lab directory and loopback. Wait at each real human decision.
+Scope:          security-patch
+Project Type:   existing code, scanned 2026-12-06 23:01 UTC
+Depth:          Minimal (from scope security-patch)
+Phase:          INCEPTION
+Current Stage:  Requirements Analysis (2.3)
+Status:         Running
+Active Agent:   Product Agent
+Guard Policy:   off (from scope security-patch)
+Sensors: on (from scope security-patch)
+Learnings: on (from scope security-patch)
+Summary Confirmation: on (from scope security-patch)
+Plan Approval: on (from scope security-patch)
+Collaborators: off (from scope security-patch)
+Reviewers: adversarial (default)
+Completion:     1/7 stages (14%)
+
+Phase Progress:
+  INITIALIZATION   ███ 3/3
+  INCEPTION        █▒ 1/2
+  CONSTRUCTION     ░░░ 0/3
+  OPERATION        ░░ 0/2
+
+Last Completed: Reverse Engineering
+Next Stage:     NFR Requirements

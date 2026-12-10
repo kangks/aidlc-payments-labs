@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "a3f322c46776c3ebda468e88d68ad4e173e6d0c18e0da8722c2a0d6d60ce4cba",
+  "stage": "rough-mockups",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:55:28Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:151",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/ideation/rough-mockups/rough-mockups-questions.md",
+  "questions_sha256": "f882867a6cad0332d0d2d71bfa863fc972b74ea52c2b978194f9ad190484580d",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:55:33Z"
+}

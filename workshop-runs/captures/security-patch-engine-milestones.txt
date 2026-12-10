@@ -1,0 +1,19 @@
+STAGE_STARTED | Stage=workspace-scaffold
+STAGE_STARTED | Stage=workspace-detection
+STAGE_STARTED | Stage=state-init
+STAGE_STARTED | Stage=reverse-engineering
+GATE_APPROVED | Stage=reverse-engineering | Person Reply=Approve
+STAGE_STARTED | Stage=requirements-analysis
+GATE_REJECTED | Stage=requirements-analysis | Feedback=Request Changes: Record separate observed status, media type and header checks for /health and /about.
+GATE_APPROVED | Stage=requirements-analysis | Person Reply=Approve
+STAGE_STARTED | Stage=nfr-requirements
+GATE_APPROVED | Stage=nfr-requirements | Person Reply=Approve
+STAGE_STARTED | Stage=code-generation
+GATE_APPROVED | Stage=code-generation | Person Reply=Approve
+STAGE_STARTED | Stage=build-and-test
+GATE_APPROVED | Stage=build-and-test | Person Reply=Approve
+STAGE_STARTED | Stage=deployment-pipeline
+GATE_APPROVED | Stage=deployment-pipeline | Person Reply=Approve
+STAGE_STARTED | Stage=deployment-execution
+GATE_APPROVED | Stage=deployment-execution | Person Reply=Approve
+WORKFLOW_COMPLETED

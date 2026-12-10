@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "56bf6f662d37e582f275fc787b3ca6b045df1754977d45e0e39cefc247d6665d",
+  "stage": "units-generation",
+  "unit": null,
+  "workflow": null,
+  "attempt": "STAGE_STARTED:2026-12-06T22:56:34Z:/private/var/folders/k3/sd7_r7ws0_ncchqp7dzk75fr0000gn/T/aidlc-test-BH5sRY/aidlc/spaces/default/intents/261206-scope-run/audit/doit-mbp-local-fixturecloneid01.md:486",
+  "questions_file": "aidlc/spaces/default/intents/261206-scope-run/inception/units-generation/units-generation-questions.md",
+  "questions_sha256": "acb21ea58c5e85280853264d06041777d8dd3f8a2c024749d55529b42708e5bf",
+  "choice": "Looks correct",
+  "recorded_at": "2026-12-06T22:56:39Z"
+}

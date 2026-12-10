@@ -1,0 +1,13 @@
+2026-12-06T22:57:58Z	current stage reverse-engineering is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-06T22:58:02Z	active stage requirements-analysis has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:04Z	active stage requirements-analysis has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:06Z	active stage requirements-analysis has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:17Z	active stage nfr-requirements has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:19Z	active stage nfr-requirements has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:20Z	active stage nfr-requirements has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:27Z	current stage nfr-requirements is awaiting approval or being revised; allowing the stop (human-wait carve-out)
+2026-12-06T22:58:33Z	the engine's last step ended the turn; allowing the stop before the next probe
+2026-12-06T22:58:52Z	active stage deployment-pipeline has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:54Z	active stage deployment-pipeline has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:58:56Z	active stage deployment-pipeline has an unanswered question; allowing the stop (pending-question carve-out)
+2026-12-06T22:59:00Z	current stage deployment-pipeline is awaiting approval or being revised; allowing the stop (human-wait carve-out)

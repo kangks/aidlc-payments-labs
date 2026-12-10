@@ -1,0 +1,13 @@
+{
+  "stage": "code-generation",
+  "unit": "task-timer",
+  "version": 1,
+  "writes": [
+    {
+      "path": "src/task-timer.ts"
+    },
+    {
+      "path": "test/task-timer.test.ts"
+    }
+  ]
+}

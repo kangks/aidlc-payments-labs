@@ -1,0 +1,49 @@
++zsh:1> runner=+zsh:1> mktemp -d /tmp/merchante-bun.XXXXXX
++zsh:1> runner=/tmp/merchante-bun.iWEYRc 
++zsh:1> npm install --prefix /tmp/merchante-bun.iWEYRc --no-audit --no-fund @oven/bun-darwin-aarch64@1.4.5
+
+added 1 package in 7s
++zsh:1> PATH=/tmp/merchante-bun.iWEYRc/node_modules/@oven/bun-darwin-aarch64/bin:/Users/richardkang/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/X11/bin:/Library/TeX/texbin:/Users/richardkang/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/codex-path:/Users/richardkang/.codex/tmp/arg0-macos/codex-arg0BAqtI9:/Users/richardkang/.codex/tmp/arg0-macos/codex-arg00uDaFe:/Users/richardkang/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/richardkang/.codex/tmp/arg0-macos/codex-arg00mqzAw:/Users/richardkang/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/richardkang/.codex/tmp/arg0-macos/codex-arg0PeZofw:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/richardkang/.antigravity-ide/antigravity-ide/bin:/Users/richardkang/.bun/bin:/Users/richardkang/.antigravity/antigravity/bin:/Users/richardkang/.pyenv/shims:/opt/homebrew/opt/node@23/bin:/Users/richardkang/.gem/ruby/3.3.5/bin:/Users/richardkang/.rubies/ruby-3.3.5/lib/ruby/gems/3.3.0/bin:/Users/richardkang/.rubies/ruby-3.3.5/bin:/Users/richardkang/.local/bin:/opt/homebrew/opt/openjdk/bin:/opt/homebrew/opt/libpq/bin:/Users/richardkang/Library/pnpm:/opt/homebrew/bin 
++zsh:1> bun --version
+1.4.5
++zsh:1> bun scripts/package.ts
+[claude] regenerated dist/claude/.claude
+[claude] regenerated dist-release/claude/.claude
+[codex] regenerated dist/codex/.codex
+[codex] regenerated dist-release/codex/.codex
+[copilot] regenerated dist/copilot/.aidlc
+[copilot] regenerated dist-release/copilot/.aidlc
+[cursor] regenerated dist/cursor/.cursor
+[cursor] regenerated dist-release/cursor/.cursor
+[kiro] regenerated dist/kiro/.kiro
+[kiro] regenerated dist-release/kiro/.kiro
+[kiro-ide] regenerated dist/kiro-ide/.kiro
+[kiro-ide] regenerated dist-release/kiro-ide/.kiro
+[opencode] regenerated dist/opencode/.aidlc
+[opencode] regenerated dist-release/opencode/.aidlc
+[plugin:test-pro] emitted dist/plugins/test-pro/claude/
+[plugin:test-pro] emitted dist/plugins/test-pro/codex/
+[plugin:test-pro] emitted dist/plugins/test-pro/copilot/
+[plugin:test-pro] emitted dist/plugins/test-pro/cursor/
+[plugin:test-pro] emitted dist/plugins/test-pro/kiro/
+[plugin:test-pro] emitted dist/plugins/test-pro/kiro-ide/
+[plugin:test-pro] emitted dist/plugins/test-pro/opencode/
+[plugins] emitted dist/plugins/.claude-plugin/marketplace.json
+[plugins] emitted dist/plugins/.agents/plugins/marketplace.json
+[plugins] emitted dist/plugins/.plugin/marketplace.json
+[plugins] emitted dist/plugins/.cursor-plugin/marketplace.json
++zsh:1> bun test tests/integration/t-scope-run-mvp.test.ts tests/integration/t-scope-run-security-patch.test.ts
+bun test v1.4.5 (a7733435c)
+
+tests/integration/t-scope-run-security-patch.test.ts:
+scope run security-patch: 78328 ms, 234 calls, 21 person turns
+(pass) the security-patch scope, from the person's first request to done > runs its stages, asks the person at every gate, keeps its switches, and ends done [79247.08ms]
+
+tests/integration/t-scope-run-mvp.test.ts:
+scope run mvp: 244037 ms, 677 calls, 70 person turns
+(pass) the mvp scope, from the person's first request to done > runs its stages, asks the person at every gate, keeps its switches, and ends done [244844.90ms]
+
+ 2 pass
+ 0 fail
+ 2 expect() calls
+Ran 2 tests across 2 files. [324.40s]

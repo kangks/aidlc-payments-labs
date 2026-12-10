@@ -1,0 +1,57 @@
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { afterAll, expect, test } from 'bun:test';
+import { activeRecord, auditEvents, cleanupScopeProjects, field, runScope, scopeRunProblems, SCOPE_RUN_TIMEOUT_MS } from '../harness/scope-run.ts';
+
+const captures = resolve(process.cwd(), '../workshop-runs/captures');
+const profile = process.env.MERCHANTE_CAPTURE_PROFILE;
+if (profile !== 'mvp' && profile !== 'security-patch') throw new Error('Set MERCHANTE_CAPTURE_PROFILE');
+const mvp = profile === 'mvp';
+const requirement = mvp
+  ? 'FR1: Start and stop one local work timer and see completed history after restart.'
+  : 'FR1: Set nosniff and remove the framework header on both existing status routes, while preserving their response contracts.';
+const revision = mvp
+  ? 'Record a restart check using the same SQLite file and assert newest-first ordering.'
+  : 'Record separate observed status, media type and header checks for /health and /about.';
+
+afterAll(cleanupScopeProjects);
+
+test(`${profile} workshop context through the real engine with scripted actors`, () => {
+  let requested = false;
+  const run = runScope(profile, {
+    request: mvp ? 'Build a local Task Timer web app with Node.js and SQLite.' : 'Harden response headers for an existing local Express status app.',
+    units: mvp ? ['task-timer'] : undefined,
+    atGate(stage, _unit, agent) {
+      if (requested || stage !== 'requirements-analysis') return;
+      requested = true;
+      const d = agent.directives.findLast(item => item.stage === stage && Array.isArray(item.produces));
+      const requirements = (d?.produces as string[]).find(path => path.endsWith('/requirements.md'));
+      if (!requirements) throw new Error('Requirements output not found');
+      agent.person.say(`Request Changes: ${revision}`);
+      agent.report(stage, '--result', 'rejected', '--user-input', 'Request Changes');
+      const current = readFileSync(join(agent.host.proj, requirements), 'utf-8');
+      agent.host.write(requirements, `${current}\n## Workshop requirement and QA evidence\n\n- ${requirement}\n- ${revision}\n`);
+      if (typeof d?.reviewer === 'string') agent.reviewAgain(stage, null, false, 1);
+      agent.report(stage, '--result', 'revised');
+    },
+  });
+  const record = activeRecord(run.proj);
+  const events = auditEvents(run.proj);
+  mkdirSync(captures, { recursive: true });
+  writeFileSync(join(captures, `${profile}-engine-trace.txt`), [
+    `Scope: ${profile}. Scripted upstream test actors; actual engine and hooks.`,
+    `Final directive: ${JSON.stringify(run.final)}`,
+    `Run: ${run.ms} ms, ${run.host.calls.length} calls, ${run.person.said.length} person turns.`,
+    ...run.host.trace.map(line => line.replaceAll(run.proj, '<test-project>')),
+  ].join('\n'));
+  const milestones = events.filter(event => /^(STAGE_STARTED|GATE_REJECTED|GATE_APPROVED|GATE_REVISED|WORKFLOW_COMPLETED)$/.test(event.event));
+  writeFileSync(join(captures, `${profile}-engine-milestones.txt`), milestones.map(event => {
+    const keys = ['Stage', 'Unit', 'Choice', 'Person Reply', 'Feedback'];
+    return [event.event, ...keys.flatMap(key => field(event.block, key) ? [`${key}=${field(event.block, key)}`] : [])].join(' | ');
+  }).join('\n') + '\n');
+  cpSync(record.dir, join(captures, `${profile}-engine-artifacts`), { recursive: true });
+  console.log(`Scope ${profile}, ${run.host.calls.length} real engine/hook calls, ${run.person.said.length} scripted person turns, final ${run.final.kind}`);
+  expect(requested).toBe(true);
+  expect(events.some(event => event.event === 'GATE_REJECTED' && field(event.block, 'Stage') === 'requirements-analysis')).toBe(true);
+  expect(scopeRunProblems(run)).toEqual([]);
+}, SCOPE_RUN_TIMEOUT_MS);

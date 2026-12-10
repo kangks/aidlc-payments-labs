@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stage": "domain-design",
+  "unit": null,
+  "workflow": null,
+  "attempt": "e4b7d5dae4dd998d",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:07f9783ea9faa23445034c93e936f5e3",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:b6cf52d30b7bdfb748e748088b47f9dab44348e575a9aa4eef7b70219ab6c1ca",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [],
+  "derived_findings": [],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-01-01T00:00:00Z\n**Iteration:** 1\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n\n### Summary\n\nReady.\n",
+  "recorded_at": "2026-12-06T22:56:31Z"
+}

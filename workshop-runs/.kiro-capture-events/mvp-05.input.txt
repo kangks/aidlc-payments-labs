@@ -1,0 +1,1 @@
+Looks correct. I confirm Q8 to Q12 exactly as shown, including named task attribution deferred, engine coverage floor, the same database after restart, active-state recovery and repeated Start as open requirements, and QA reviewing acceptance evidence before the demo. Record the confirmed answers and revise the artifacts, then stop at the re-presented gate.
