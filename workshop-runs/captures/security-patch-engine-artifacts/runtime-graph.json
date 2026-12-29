@@ -1,0 +1,711 @@
+{
+  "workflow_id": "2026-12-06T22:57:51Z",
+  "scope": "security-patch",
+  "started_at": "2026-12-06T22:57:51Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-12-06T22:57:51Z",
+      "completed_at": "2026-12-06T22:57:51Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-12-06T22:57:51Z",
+      "completed_at": "2026-12-06T22:57:51Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-12-06T22:57:51Z",
+      "completed_at": "2026-12-06T22:57:51Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "reverse-engineering",
+      "started_at": "2026-12-06T22:57:51Z",
+      "completed_at": "2026-12-06T22:58:00Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/inception/reverse-engineering/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "f8453e72",
+          "result": "passed",
+          "ts": "2026-12-06T22:57:56Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ad53b0f3",
+          "result": "passed",
+          "ts": "2026-12-06T22:57:57Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "87635d8b",
+          "result": "passed",
+          "ts": "2026-12-06T22:57:57Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "288ead47",
+          "result": "passed",
+          "ts": "2026-12-06T22:57:57Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-12-06T22:58:00Z",
+      "completed_at": "2026-12-06T22:58:15Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/inception/requirements-analysis/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "31902a3e",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4aad16cf",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3505c707",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:07Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b8553c67",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "405f579e",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b71e76b6",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "82808059",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:09Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "3ea8b4e8",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ba4bf2b2",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a8852e83",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "73fcdf2c",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:12Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "e918438c",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:12Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9630f1b4",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:13Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b2fdaae1",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:13Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ad0f517e",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:13Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "97bfab02",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:13Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "nfr-requirements",
+      "started_at": "2026-12-06T22:58:15Z",
+      "completed_at": "2026-12-06T22:58:28Z",
+      "agent": "aidlc-architect-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/construction/nfr-requirements/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "65142068",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "fbf702aa",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:22Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c77f5a3f",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b600d472",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3e89a11d",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bc6255f8",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b2026738",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:23Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "94dfe987",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:23Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/nfr-requirements/upstream-coverage-94dfe987.md"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "133bd868",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:23Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/nfr-requirements/traceability-133bd868.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "387eeecf",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4e648d0e",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9ba8778e",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5f35abd0",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "758bde84",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1d3fe8c5",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:25Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "95fc4571",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:26Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "607fa374",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:26Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/nfr-requirements/upstream-coverage-607fa374.md"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "121c4a6e",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:26Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/nfr-requirements/traceability-121c4a6e.md"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "code-generation",
+      "started_at": "2026-12-06T22:58:28Z",
+      "completed_at": "2026-12-06T22:58:44Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/construction/code-generation/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "cfc626ec",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "70e90b55",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e912c46f",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:39Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7635f7e1",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:40Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "ff972783",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:40Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1039fba6",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5c00330d",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e9103321",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:42Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "aac7d4a6",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:42Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "cfe4b343",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:42Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "build-and-test",
+      "started_at": "2026-12-06T22:58:44Z",
+      "completed_at": "2026-12-06T22:58:50Z",
+      "agent": "aidlc-quality-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/construction/build-and-test/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "6b53a0b9",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:46Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2e04349c",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:46Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "beb055f4",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:46Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "91280ce2",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4b8f26a9",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6cddc6b8",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "861ea54a",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:47Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "7c69b876",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:47Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/build-and-test/upstream-coverage-7c69b876.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "704a0a0a",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e24552c8",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ce559f58",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "216b1ebb",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bebbea39",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "fa3c6b92",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2157b8b4",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:48Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "f13c042e",
+          "result": "failed",
+          "ts": "2026-12-06T22:58:48Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/build-and-test/upstream-coverage-f13c042e.md"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "deployment-pipeline",
+      "started_at": "2026-12-06T22:58:50Z",
+      "completed_at": "2026-12-06T22:59:01Z",
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/operation/deployment-pipeline/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "fa91da76",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:57Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "daa937ed",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8d05eb67",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "30dd3c41",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "8c94a756",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f792d475",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "57f58fdd",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "16035ab9",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7a991ccd",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:59Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "63fef243",
+          "result": "passed",
+          "ts": "2026-12-06T22:58:59Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "deployment-execution",
+      "started_at": "2026-12-06T22:59:01Z",
+      "completed_at": "2026-12-06T22:59:10Z",
+      "agent": "aidlc-pipeline-deploy-agent",
+      "memory_path": "aidlc/spaces/default/intents/261206-scope-run/operation/deployment-execution/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "f3f37746",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:06Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bccdc208",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:06Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2aebb6ca",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6f470d18",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:07Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d117c13f",
+          "result": "failed",
+          "ts": "2026-12-06T22:59:07Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/deployment-execution/upstream-coverage-d117c13f.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b4b8f06b",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1e55a68c",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c37400dd",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "96904433",
+          "result": "passed",
+          "ts": "2026-12-06T22:59:08Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "3c93154a",
+          "result": "failed",
+          "ts": "2026-12-06T22:59:08Z",
+          "detail_path": "aidlc/spaces/default/intents/261206-scope-run/.aidlc-engine/sensors/deployment-execution/upstream-coverage-3c93154a.md"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    }
+  ]
+}

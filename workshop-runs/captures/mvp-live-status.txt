@@ -1,0 +1,28 @@
+$ aidlc engine status
+AI-DLC Workflow Status
+==============================
+Project:        Build Task Timer, a single-user local web app using plain HTML/JS, Node.js 24 and built-in SQLite. Start, stop and view persisted session history. Keep to one thin end-to-end Unit for this lab. Start the workflow and wait at each real human decision. Use only this lab directory and loopback. No cloud, external services, or secrets.
+Scope:          mvp
+Project Type:   new project
+Depth:          Standard (from scope mvp)
+Phase:          IDEATION
+Current Stage:  Feasibility & Constraints (1.3)
+Status:         Running
+Active Agent:   Architect Agent
+Guard Policy:   off (from scope mvp)
+Sensors: on (from scope mvp)
+Learnings: on (from scope mvp)
+Summary Confirmation: on (from scope mvp)
+Plan Approval: on (from scope mvp)
+Collaborators: off (from scope mvp)
+Reviewers: adversarial (default)
+Completion:     1/19 stages (5%)
+
+Phase Progress:
+  INITIALIZATION   ███ 3/3
+  IDEATION         █▒░░ 1/4
+  INCEPTION        ░░░░░░░░ 0/8
+  CONSTRUCTION     ░░░░░░░ 0/7
+
+Last Completed: Intent Capture & Framing
+Next Stage:     Scope Definition

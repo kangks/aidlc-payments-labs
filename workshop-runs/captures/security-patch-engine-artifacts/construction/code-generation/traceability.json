@@ -1,0 +1,13 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1"
+  ],
+  "coverage": [
+    {
+      "id": "FR1",
+      "status": "OK",
+      "target": "src/scope-run.ts"
+    }
+  ]
+}
