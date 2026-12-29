@@ -1,0 +1,32 @@
+# The running lab stack, inspected with the ownership fix applied. Localhost only, synthetic data.
+payments after seeding twice: 2
+## containers
+vbhard-web-1 | vbhard-web | 127.0.0.1:8101->5000/tcp
+vbhard-db-1 | postgres:17-alpine | 5432/tcp
+/vbhard-db-1 user= capdrop=[] security=[] memory=0 restart=no mounts=volume:/var/lib/postgresql/data published={}
+/vbhard-web-1 user=lab capdrop=[ALL] security=[no-new-privileges:true] memory=536870912 restart=no mounts=published={"5000/tcp":[{"HostIp":"127.0.0.1","HostPort":"8101"}]}
+## inside web
+uid=999(lab) gid=999(lab) groups=999(lab)
+ls: cannot access '/var/run/docker.sock': No such file or directory
+FLASK_DEBUG=0
+python app.py 
+Uid:	999	999	999	999
+CapEff:	0000000000000000
+NoNewPrivs:	1
+uploads writable
+touch: cannot touch '/app/x': Permission denied
+outbound requests call: blocked, ProxyError
+## debug
+web-1  |  * Debug mode: off
+/console: 404
+## host listeners
+COMMAND NAME 
+ssh 127.0.0.1:8101 (LISTEN)
+LAN address request: curl exit 28 (0 would mean reachable)
+## open risks that remain after the ownership fix
+SQL injection in the API key header reads: ORDER-B
+token signed with the wrong secret reads: ORDER-B
+## images
+vbhard-web:latest 347MB
+postgres:<none> 431MB
+containers left: 0

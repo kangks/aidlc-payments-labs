@@ -1,0 +1,148 @@
+diff --git a/merchant_payments.py b/merchant_payments.py
+index 0c06bad..5d163b9 100644
+--- a/merchant_payments.py
++++ b/merchant_payments.py
+@@ -551,6 +551,9 @@ def init_merchant_payment_routes(app):
+     @merchant_required
+     def list_payments_by_merchant_id(current_merchant, merchant_id):
+         try:
++            if merchant_id != current_merchant['id']:
++                return jsonify({'status': 'error', 'message': 'Forbidden'}), 403
++
+             query = f"""
+                 SELECT
+                     mp.id,
+diff --git a/tests/test_merchant_payments.py b/tests/test_merchant_payments.py
+index 38a3889..a4b6674 100644
+--- a/tests/test_merchant_payments.py
++++ b/tests/test_merchant_payments.py
+@@ -219,8 +219,99 @@ class MerchantPaymentApiTests(unittest.TestCase):
+         self.assertEqual({payment["merchant_id"] for payment in body["payments"]}, {1})
+         self.assertNotIn("bola_note", body["debug_info"])
+ 
+-    def test_payment_merchant_id_lookup_can_return_another_merchants_payments(self):
++    def test_payment_merchant_id_lookup_forbids_another_merchants_payments(self):
+         self._create_successful_payment()
++        self._seed_other_merchant_payment()
++
++        for auth_method, headers in self._merchant_auth_headers():
++            with self.subTest(auth_method=auth_method):
++                self.store.queries.clear()
++
++                response = self.client.get("/api/v1/payments/merchant_id/2", headers=headers)
++
++                self.assertEqual(response.status_code, 403)
++                self.assertEqual(response.get_json(), {"status": "error", "message": "Forbidden"})
++                self.assertEqual(
++                    [query for query in self.store.queries if "merchant_payments" in query],
++                    [],
++                )
++
++    def test_payment_merchant_id_lookup_returns_own_payments(self):
++        self._create_successful_payment()
++        self._seed_other_merchant_payment()
++        expected_item_keys = {
++            "id",
++            "merchant_id",
++            "merchant_name",
++            "card_id",
++            "card_number",
++            "amount",
++            "currency",
++            "payment_status",
++            "merchant_order_id",
++            "authorization_code",
++            "failure_reason",
++            "created_at",
++        }
++
++        for auth_method, headers in self._merchant_auth_headers():
++            with self.subTest(auth_method=auth_method):
++                response = self.client.get("/api/v1/payments/merchant_id/1", headers=headers)
++
++                body = response.get_json()
++                self.assertEqual(response.status_code, 200)
++                self.assertEqual(set(body.keys()), {"status", "merchant_id", "payments", "debug_info"})
++                self.assertEqual(body["status"], "success")
++                self.assertEqual(body["merchant_id"], 1)
++                self.assertTrue(body["payments"])
++                self.assertEqual({payment["merchant_id"] for payment in body["payments"]}, {1})
++                self.assertNotIn(2, [payment["id"] for payment in body["payments"]])
++                for payment in body["payments"]:
++                    self.assertEqual(set(payment.keys()), expected_item_keys)
++
++    def test_payment_merchant_id_lookup_forbids_unknown_merchant_id(self):
++        for auth_method, headers in self._merchant_auth_headers():
++            with self.subTest(auth_method=auth_method):
++                self.store.queries.clear()
++
++                response = self.client.get("/api/v1/payments/merchant_id/999", headers=headers)
++
++                self.assertEqual(response.status_code, 403)
++                self.assertEqual(response.get_json(), {"status": "error", "message": "Forbidden"})
++                self.assertEqual(
++                    [query for query in self.store.queries if "merchant_payments" in query],
++                    [],
++                )
++
++    def test_payment_merchant_id_lookup_requires_credentials(self):
++        response = self.client.get("/api/v1/payments/merchant_id/1")
++
++        self.assertEqual(response.status_code, 401)
++        self.assertEqual(
++            response.get_json(),
++            {
++                "status": "error",
++                "message": "Missing or invalid merchant credentials",
++                "accepted_auth_methods": [
++                    "X-Merchant-Api-Key",
++                    "Authorization: Bearer <merchant_jwt>",
++                ],
++            },
++        )
++
++    def _merchant_auth_headers(self):
++        login_response = self.client.post(
++            "/api/v1/merchants/login",
++            json={"email": "shop@example.com", "password": "password123"},
++        )
++        self.assertEqual(login_response.status_code, 200, msg=login_response.get_json())
++        token = login_response.get_json()["token"]
++        return [
++            ("api_key", {"X-Merchant-Api-Key": "vk_03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"}),
++            ("jwt", {"Authorization": f"Bearer {token}"}),
++        ]
++
++    def _seed_other_merchant_payment(self):
+         self.store.payments[2] = {
+             "id": 2,
+             "merchant_id": 2,
+@@ -235,16 +326,6 @@ class MerchantPaymentApiTests(unittest.TestCase):
+             "created_at": self.store.created_at,
+         }
+ 
+-        response = self.client.get(
+-            "/api/v1/payments/merchant_id/2",
+-            headers={"X-Merchant-Api-Key": "vk_03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"},
+-        )
+-
+-        body = response.get_json()
+-        self.assertEqual(response.status_code, 200)
+-        self.assertEqual({payment["merchant_id"] for payment in body["payments"]}, {2})
+-        self.assertNotIn("bola_note", body["debug_info"])
+-
+     def _create_successful_payment(self):
+         response = self.client.post(
+             "/api/v1/payments/charge",
+@@ -291,9 +372,11 @@ class FakeMerchantStore:
+         self.payments = {}
+         self.card_transactions = []
+         self.next_payment_id = 1
++        self.queries = []
+ 
+     def execute_query(self, query, params=None, fetch=True):
+         normalized_query = " ".join(query.split())
++        self.queries.append(normalized_query)
+ 
+         if "INSERT INTO merchants" in normalized_query:
+             return [self._merchant_tuple()]

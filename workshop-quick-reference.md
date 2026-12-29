@@ -1,71 +1,68 @@
-# client AI-DLC workshop quick reference
+# AI-DLC quick reference
 
-## Card 1 — MVP · greenfield Task Timer
+Keep this open while you work. It is a reminder, not a replacement for the lab pages: copy the kickoff message and replies from the lab itself.
 
-Start in a new folder. Use one Unit to deliver the first useful app increment. [Full MVP manual](workshop-mvp-detailed.md)
+## The three labs
 
-| Phase | Route and decision |
-|---|---|
-| 0 Initialization | All three setup stages run automatically. Check profile and greenfield detection. |
-| 1 Ideation | 1.1 framing → 1.3 feasibility → 1.4 scope → 1.6 rough mockups. Confirm a single user and three workflows. |
-| 2 Inception | 2.1 normally skips for greenfield. 2.2 practices → 2.3 requirements → 2.4 stories → 2.5 refined mockups → 2.6 domain → 2.7 Units → 2.8 contracts → 2.9 delivery. Review conditional decisions. |
-| 3 Construction | 3.1 functional → 3.2 NFR → 3.3 NFR design → 3.4 infrastructure → 3.5 code → 3.6 build/test → 3.7 CI as applicable. Approve the code plan, authorize verification and review the integrated skeleton. |
-| 4 Operation | Profile ends after Construction. Save final status, test results and the local demo command. |
+| | [Security Patch](workshop-security-patch-detailed.md) | [MVP](workshop-mvp-detailed.md) | [Payments Security](workshop-payments-security-detailed.md) (preview) |
+|---|---|---|---|
+| Starting point | Existing Express app | Empty folder | Existing Python payments API |
+| Profile | `security-patch` | `mvp` | `security-patch` |
+| Phase 1, Ideation | Skipped | 1.1 Intent, 1.3 Feasibility, 1.4 Scope, 1.6 Rough Mockups | Skipped |
+| Phase 2, Inception | 2.1 Reverse Engineering, 2.3 Requirements | 2.2 to 2.9. 2.1 and 2.8 are skipped. | 2.1 Reverse Engineering, 2.3 Requirements |
+| Phase 3, Construction | 3.2 NFR, 3.5 Code, 3.6 Build and Test | 3.1 to 3.7 | 3.2 NFR, 3.5 Code, 3.6 Build and Test |
+| Phase 4, Operation | 4.1 and 4.3 skipped with a recorded reason. Release and rollback rehearsed locally. | Not in this profile | 4.1 and 4.3 skipped with a recorded reason. Rollback rehearsed locally. |
+| Your own check | `header-policy.check.cjs`: 6 of 10 fail before, 10 of 10 pass after | `npm run verify`, `npm run ci:local` and the browser list | `ownership.check.py`: 4 of 10 fail before, 10 of 10 pass after |
+| Finished when `/aidlc --status` shows | `Completed`, 5/5 stages | `Completed`, 18/18 stages | `Completed`, 5/5 stages |
 
-**Accept when** Start → Stop → History works through browser, HTTP and SQLite, saved sessions survive restart, and rejected actions preserve state. **Request Changes** when a required behavior or its evidence is missing. One Unit is scope, one Bolt is a build pass, and a walking skeleton is the first integrated slice.
+Phase 0, Initialization, runs by itself in every lab.
 
-```text
-/aidlc mvp Build Task Timer, local HTML/JS, Node.js 24 and SQLite, one Unit. Start, stop and view persisted history.
-```
-
-## Card 2 — Security Patch · brownfield status app
-
-Start with the supplied Express baseline. Record its commit and `npm test` result before kicking off AI-DLC. [Full Security Patch manual](workshop-security-patch-detailed.md)
-
-| Phase | Route and decision |
-|---|---|
-| 0 Initialization | All three setup stages run automatically. Confirm existing source and the selected profile. |
-| 1 Ideation | Skipped. Bring a focused security ticket. |
-| 2 Inception | 2.1 reverse engineering → 2.3 requirements. Inspect the existing routes, dependencies and tests. |
-| 3 Construction | 3.2 NFR → 3.5 code → 3.6 build/test. Review exact header criteria, code plan, small diff and compatibility. No Unit claiming in this route. |
-| 4 Operation | 4.1 pipeline → 4.3 execution, both conditional. Record target or skip reasons and rehearse the release and rollback locally. |
-
-**Accept when** both routes return `nosniff`, omit `X-Powered-By`, and preserve their HTTP 200 status, media type and body. Record before/after evidence and the exact boundary of your local release rehearsal.
-
-```text
-/aidlc security-patch Harden the existing Express status app with nosniff and no X-Powered-By. Preserve both route contracts. Local only.
-```
-
-## Commands at a glance
+## Commands
 
 | Where | Command | Use |
 |---|---|---|
-| Shell | `kiro-cli --version` and `aidlc --version` | Confirm installed versions. |
-| Shell | `aidlc config --harness kiro --yes` | Configure a fresh project for Kiro v3. |
-| Shell | `aidlc doctor` | Inspect setup, paths and hooks. |
-| Shell | `kiro-cli chat --v3 --model claude-opus-5.5` | Launch in the project directory. |
-| Kiro chat | `/aidlc --doctor` | Diagnose from the assistant. |
-| Kiro chat | `/aidlc --status` | Inspect active intent, progress and pending gate. |
-| Kiro chat | `/aidlc` | Resume active workflow in this project. |
-| Shell | `find aidlc/spaces -name aidlc-state.md -print` | Locate state and nearby artifacts/audit shards. |
-| Shell | `npm test` and `npm start` | Run local verification and the demo after those scripts exist. |
+| Shell | `kiro-cli --version` and `aidlc --version` | Show installed versions |
+| Shell | `kiro-cli whoami` | Check that you are signed in |
+| Shell | `aidlc config --harness kiro --yes` | Set up AI-DLC in a project folder |
+| Shell | `aidlc doctor` | Check the setup |
+| Shell | `kiro-cli chat --v3 --model claude-opus-5.5` | Start Kiro in the project folder |
+| Kiro chat | `/aidlc --doctor` | Check the setup from inside Kiro |
+| Kiro chat | `/aidlc --status` | Show the current stage and open gate |
+| Kiro chat | `/aidlc` | Resume the work in this folder |
+| Kiro chat | `/quit` | Close Kiro. Your work stays on disk. |
 
-## Profile decision tree
+[All AI-DLC commands](https://awslabs.github.io/aidlc-workflows/guide/12-cli-commands/)
 
-- **Known, bounded security defect or CVE?** Use **Security Patch** on the affected code and verify compatible behavior.
-- **First usable increment with clear users and no operational release in scope?** Use **MVP** and plan a walking skeleton.
-- **Only feasibility?** Consider **PoC**. **Known ordinary defect?** Consider **Bugfix**.
-- **Production feature or wider high-assurance requirements?** Consider **Feature** or **Enterprise**.
+## At every gate
 
-## QA steering checklist
+1. Open the document Kiro names. Do not judge it from the summary.
+2. Check it against the requirement or policy, and check that each claim can be tested.
+3. Run your own check on the current code. An earlier pass does not count for changed code.
+4. If something is missing, reply `Request Changes:` and say what is wrong and how you will check it. Review the new version before you approve.
+5. Write down the decision, the reason, the evidence and what is still open.
 
-- [ ] Check active profile, baseline or greenfield classification, artifact and gate.
-- [ ] Trace measurable requirements to stories or NFRs, code and executable tests.
-- [ ] Review findings and test results on the current revision. State any residual risk.
-- [ ] For a gap, choose **Request Changes** and specify the missing behavior and verification. Inspect the revision before choosing **Approve**.
-- [ ] Use **Guide me** for prompts, **I'll edit the file** for deliberate written answers, or **Chat** for tradeoffs. Confirm the recorded answers.
-- [ ] Capture the gate choice, rationale, verification command, actual outcome and deployment applicability.
+A tool permission is different from a gate. It lets Kiro run something on your machine. Read the command and allow it once.
 
-In team-owned workflows, claim a Unit before building it and use a worktree for an isolated branch checkout. Check the supported profile and delivery configuration first. [Official command reference](https://awslabs.github.io/aidlc-workflows/guide/12-cli-commands/)
+## Which profile fits your own work?
 
-[Captured workflow decisions and application checks](workshop-runs/captures/README.md)
+| Your work | Profile to consider |
+|---|---|
+| A known, limited security problem | Security Patch |
+| An ordinary bug | Bugfix |
+| A first usable version of something new | MVP |
+| "Is this even possible?" | PoC |
+| A production feature, or stricter assurance rules | Feature or Enterprise |
+
+[Profile guide](https://github.com/awslabs/aidlc-workflows/blob/00b1e0643dc0941570426d33b13ff68abfce81fb/docs/guide/workflow-profiles.md)
+
+## Words you will meet
+
+| Word | Meaning |
+|---|---|
+| Greenfield, brownfield | A new project, or a change to existing code |
+| Gate | A point where Kiro stops for your decision |
+| Baseline, candidate | The app before your change, and after it |
+| NFR | Non-functional requirement, such as a security or reliability rule |
+| Unit | One piece of scope |
+| Bolt | One build pass over a Unit |
+| Walking skeleton | The first version that works end to end |

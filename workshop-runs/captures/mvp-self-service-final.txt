@@ -1,0 +1,110 @@
+Final state and checks from the live MVP run. Kiro CLI 3.14.0, AI-DLC 2.11.4, Node.js 26.13.1, 2026-12-29.
+
+$ npm run verify   (at the checkpoint, run separately from Kiro)
+✔ startServer logs the listening line naming 127.0.0.1, the port and the database (9.491459ms)
+✔ GET /api/state on a new database returns serverNow, no current, empty history (20.228ms)
+✔ POST /api/start starts at the server clock; a second Start is 409 and changes nothing (12.748625ms)
+✔ POST /api/stop completes the session first in history; Stop while idle is 409 (27.386917ms)
+✔ two Starts at once: one 200 and one 409; two Stops at once: one 200 and one 409 (24.194167ms)
+✔ history through the API is newest first, higher id first on a tie (16.633833ms)
+✔ 404, 405 and static files from public/ only (21.486584ms)
+✔ a foreign Host is 403; a foreign Origin on Start is 403 and creates nothing (14.900167ms)
+✔ a store failure gives 500, logs one line, and the server keeps serving (6.616625ms)
+✔ every reply carries Cache-Control: no-store and X-Content-Type-Options: nosniff (8.197375ms)
+✔ parsePort accepts unset and 1 to 65535, and names the value when it refuses (3.591417ms)
+✔ startServer refuses a port in use and a database that cannot be opened (5.918709ms)
+✔ src/ contains modules to load (0.49475ms)
+✔ loads src/http-server.js (20.301583ms)
+✔ loads src/timer-store.js (0.219917ms)
+✔ it prints the listening line naming 127.0.0.1 and the port, and serves /api/state (202.16325ms)
+✔ an invalid PORT exits non-zero with one line naming the value (95.219375ms)
+✔ a port already in use exits non-zero with one line naming the port (100.280375ms)
+✔ a database path that cannot be opened exits non-zero with one line naming the file (98.437584ms)
+✔ TASK_TIMER_DB in a missing folder creates the folder (104.7105ms)
+✔ without TASK_TIMER_DB it uses data/task-timer.db under the current folder (103.642667ms)
+✔ a running session survives a restart and Stop then completes it (201.512833ms)
+✔ start creates a running session at the clock time, to the millisecond (5.18825ms)
+✔ start while running throws AlreadyRunningError and changes nothing (4.608333ms)
+✔ stop completes the session with stoppedAt and durationMs = T2 - T1 (3.608667ms)
+✔ stop while idle throws NotRunningError and leaves history unchanged (3.44175ms)
+✔ a clock set back before startedAt gives a zero duration, never negative (4.054083ms)
+✔ the database itself refuses a second running row (3.330583ms)
+✔ two stops in a row: the first completes, the second is rejected (4.012291ms)
+✔ a failure inside stop rolls back: the session stays running unchanged (18.362ms)
+✔ history excludes the running session, newest first, higher id first on a tie (12.212125ms)
+✔ sessions survive closing and reopening the database file (15.933875ms)
+✔ close can be called twice without throwing (9.96475ms)
+✔ openTimerStore requires a dbPath (7.318583ms)
+✔ package.json lists no dependencies (0.461375ms)
+✔ every package.json script starts with node (0.16575ms)
+✔ the GitHub workflow runs npm run verify on ubuntu-latest with Node.js 24 (2.24375ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1056.619584
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------------------
+ℹ src             |        |          |         | 
+ℹ  http-server.js |  94.69 |    86.90 |   82.76 | 60-63 107-108 146-149 207-208
+ℹ  timer-store.js |  91.79 |    89.66 |   92.31 | 49-51 61-63 100-102 129-130
+ℹ ------------------------------------------------------------------------------
+ℹ all files       |  93.61 |    87.61 |   85.71 | 
+ℹ ------------------------------------------------------------------------------
+ℹ end of coverage report
+
+$ npm run ci:local   (after the local commit; repository has no remote)
+ci:local: running npm run verify on 770a7fe5d70acad5d46761b93a29d6330077894c in <temp>/task-timer-ci-djTRs8/task-timer
+ℹ tests 37
+ℹ pass 37
+ℹ fail 0
+ℹ all files       |  93.61 |    87.61 |   85.71 | 
+ci:local: npm run verify exited with 0
+
+Hand checks, headless Chrome driven over the DevTools protocol (repeated after completion on an empty database; the pre-approval run used 375 px)
+browser Chrome/159.0.8154.113
+[first load] Task Timer Current session Not running. Start Stop History No completed sessions yet. | Start enabled, Stop disabled, focus none
+[Tab] Task Timer Current session Not running. Start Stop History No completed sessions yet. | Start enabled, Stop disabled, focus start-button
+[Enter on Start] Task Timer Current session Running since 2026-12-29 14:47:01 Elapsed 0:00:00 Start Stop History No completed sessions yet. | Start disabled, Stop enabled, focus stop-button
+[reload while running] Task Timer Current session Running since 2026-12-29 14:47:01 Elapsed 0:00:02 Start Stop History No completed sessions yet. | Start disabled, Stop enabled, focus none
+[Stop with server down] Task Timer ! Can't reach the server. Retry Current session Last known: Running since 2026-12-29 14:47:01 Elapsed 0:00:03 Start Stop History No completed sessions yet. | Start disabled, Stop disabled, focus retry-button
+[server back, Retry] Task Timer Current session Running since 2026-12-29 14:47:01 Elapsed 0:00:06 Start Stop History No completed sessions yet. | Start disabled, Stop enabled, focus stop-button
+[Stop] Task Timer Current session Not running. Start Stop History Start Stop Duration 2026-12-29 14:47:01 2026-12-29 14:47:08 0:00:06 | Start enabled, Stop disabled, focus start-button
+[second session] Task Timer Current session Not running. Start Stop History Start Stop Duration 2026-12-29 14:47:09 2026-12-29 14:47:11 0:00:02 2026-12-29 14:47:01 2026-12-29 14:47:08 0:00:06 | Start enabled, Stop disabled, focus start-button
+[restart and reload] Task Timer Current session Not running. Start Stop History Start Stop Duration 2026-12-29 14:47:09 2026-12-29 14:47:11 0:00:02 2026-12-29 14:47:01 2026-12-29 14:47:08 0:00:06 | Start enabled, Stop disabled, focus none
+[360 px] sideways scroll: false | lang: en
+
+/aidlc --status
+• AI-DLC Workflow Status
+  ==============================
+  Project:        Build Task Timer, a single-user local web app using plain HTML/JS, Node.js 24 and built-in SQLite, with no npm dependencies. Start, stop and view persisted
+  session history. Keep to one thin end-to-end Unit named task-timer. Server code goes in src/, browser files in public/, tests in test/. `npm start` serves the app on 127.0.0.1.
+  `npm run verify` runs every unit and integration test with an 80% line-coverage floor over src/, and one test loads every src module so no file escapes the measurement. Browser
+  code in public/ is checked by hand. There is no remote: `npm run ci:local` runs `npm run verify` in a clean clone of the committed revision, and a GitHub Actions file runs the
+  same command if the project is ever pushed. Use only this folder and loopback. No cloud, external services or secrets. Wait for me at every decision.
+  Scope:          mvp
+  Project Type:   new project
+  Depth:          Standard (from scope mvp)
+  Phase:          CONSTRUCTION
+  Current Stage:  CI Pipeline (3.7)
+  Status:         Completed
+  Active Agent:   Pipeline & Deploy Agent
+  Guard Policy:   off (from scope mvp)
+  Sensors: on (from scope mvp)
+  Learnings: on (from scope mvp)
+  Summary Confirmation: on (from scope mvp)
+  Plan Approval: on (from scope mvp)
+  Collaborators: off (from scope mvp)
+  Reviewers: adversarial (default)
+  Completion:     18/18 stages (100%), skipped: Contract Design
+  Phase Progress:
+    INITIALIZATION   ███ 3/3
+    IDEATION         ████ 4/4
+    INCEPTION        ██████S█ 7/7
+    CONSTRUCTION     ███████ 7/7
+  Last Completed: CI Pipeline (approved by Workshop)

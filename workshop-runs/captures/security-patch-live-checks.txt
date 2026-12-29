@@ -1,0 +1,124 @@
+Header-policy check on the unpatched baseline (exit 1)
+✔ compatibility: /health keeps status, media type and body (21.738417ms)
+✔ compatibility: /about keeps status, media type and body (1.829375ms)
+✖ nosniff: 200 /health (1.637958ms)
+✖ no X-Powered-By: 200 /health (2.125208ms)
+✖ nosniff: 200 /about (1.299875ms)
+✖ no X-Powered-By: 200 /about (1.118917ms)
+✔ nosniff: 404 /missing (1.689042ms)
+✖ no X-Powered-By: 404 /missing (1.970959ms)
+✔ nosniff: 500 /__lab-error (0.945042ms)
+✖ no X-Powered-By: 500 /__lab-error (0.825958ms)
+ℹ tests 10
+ℹ pass 4
+ℹ fail 6
+
+Header-policy check on the patched candidate (exit 0)
+✔ compatibility: /health keeps status, media type and body (19.690958ms)
+✔ compatibility: /about keeps status, media type and body (1.633333ms)
+✔ nosniff: 200 /health (0.98875ms)
+✔ no X-Powered-By: 200 /health (1.561042ms)
+✔ nosniff: 200 /about (6.971625ms)
+✔ no X-Powered-By: 200 /about (5.76225ms)
+✔ nosniff: 404 /missing (1.124584ms)
+✔ no X-Powered-By: 404 /missing (0.700834ms)
+✔ nosniff: 500 /__lab-error (0.866ms)
+✔ no X-Powered-By: 500 /__lab-error (0.834334ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+
+Candidate on port 3100
+checkout: <lab>
+revision: 4730f4267e66c1235ead3fb5b060eb3d4606ba0a
+--- GET /health on port 3100
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Tue, 29 Dec 2026 05:09:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}
+--- GET /about on port 3100
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 28
+ETag: W/"1c-n/Y5KBvWqq48AqbqWekdnkE5qxM"
+Date: Tue, 29 Dec 2026 05:09:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<h1>Workshop status lab</h1>
+--- GET /missing on port 3100
+HTTP/1.1 404 Not Found
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'
+Content-Type: text/html; charset=utf-8
+Content-Length: 146
+Date: Tue, 29 Dec 2026 05:09:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /missing</pre>
+</body>
+</html>
+PASS: hardened contract on port 3100
+
+Rollback on port 3101
+checkout: <evidence>/rollback-baseline
+revision: 4730f4267e66c1235ead3fb5b060eb3d4606ba0a
+--- GET /health on port 3101
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Tue, 29 Dec 2026 05:22:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}
+--- GET /about on port 3101
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 28
+ETag: W/"1c-n/Y5KBvWqq48AqbqWekdnkE5qxM"
+Date: Tue, 29 Dec 2026 05:22:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<h1>Workshop status lab</h1>
+--- GET /missing on port 3101
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 146
+Date: Tue, 29 Dec 2026 05:22:07 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /missing</pre>
+</body>
+</html>
+PASS: baseline contract on port 3101

@@ -1,0 +1,13 @@
+{
+  "name": "workshop-task-timer-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "verify": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=80",
+    "ci:local": "sh ci/local-ci.sh"
+  }
+}

@@ -1,182 +1,133 @@
-# AI-DLC Payments Labs
+# AI-DLC payments labs
 
-**Self-service workshops for learning AI-DLC through real code execution.**  
-Built for fintech/payments engineers working on MVPs and security patches.
+Hands-on labs that teach software and QA engineers to use AI-DLC. You work alone, at your own pace, on your own machine. Each lab gives you the commands to run, the replies to type and the checks that tell you whether it worked.
 
-> See the [validation notes](#-validation) below for what has been tested.
+[What is AI-DLC?](#what-is-ai-dlc) · [Pick a lab](#pick-a-lab) · [Set up](#set-up) · [Do the lab](#do-the-lab) · [Get help](#get-help) · [What has been tested](#what-has-been-tested)
 
----
+## What is AI-DLC?
 
-## 🎯 What You'll Learn
+AI-DLC (AI-Driven Development Life Cycle) is an [open-source workflow from AWS Labs](https://github.com/awslabs/aidlc-workflows). It runs inside an AI coding assistant. Instead of one prompt and a pile of code, the work moves through stages. At each important point the assistant stops, shows you a document or a result, and waits for your decision. That stop is called a **gate**.
 
-This repository contains two hands-on labs teaching you how to use **AI-Driven Life Cycle (AI-DLC)** workflows for real software engineering tasks:
+| Phase | Question it answers |
+|---|---|
+| 0. Initialization | Is this a new project or existing code? |
+| 1. Ideation | What are we building, and why? |
+| 2. Inception | What exactly is required, and how will we split the work? |
+| 3. Construction | Does the code do what we agreed, and can we prove it? |
+| 4. Operation | How do we release it, and how do we go back? |
 
-1. **MVP Lab (Greenfield)**: Build a Task Timer web app from scratch
-2. **Security Patch Lab (Brownfield)**: Harden an Express.js app with security headers
+A **profile** decides which stages run. A small security fix skips Ideation. A new app goes through it. These labs use two profiles, `security-patch` and `mvp`, with [Kiro CLI](https://kiro.dev/docs/cli/) as the assistant.
 
-Both labs use the [official AI-DLC workflows](https://github.com/awslabs/aidlc-workflows) framework to guide you through:
-- 5 AI-DLC phases (Initialization → Ideation → Inception → Construction → Operation)
-- Human approval gates for quality control
-- QA compliance checkpoints
-- Real code execution with working applications
+Your job in every lab is to decide: approve, or request changes and say why. You also run your own checks, because the assistant's summary is not evidence.
 
----
+## Pick a lab
 
-## 📚 Workshop Contents
+We suggest this order. Each lab also works by itself.
 
-### 1. MVP Profile Workshop
-**File:** [workshop-mvp-detailed.md](workshop-mvp-detailed.md) (22KB)  
-**Duration:** 3-5 hours  
-**What you'll build:** Task Timer - a local web app with HTML/JS frontend, Node.js backend, SQLite persistence  
-**Skills learned:**
-- Greenfield development workflow
-- One-Unit delivery planning
-- Walking skeleton pattern
-- Request Changes feedback cycles
-- Testing with 80% coverage requirement
+| Order | Lab | You will | Time | Kiro credits |
+|---:|---|---|---:|---:|
+| 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 216 |
+| 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 850 to 1,050 |
+| 3 | [**Payments Security**](workshop-payments-security-detailed.md) (**preview**) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 266 to 275 |
 
-### 2. Security Patch Profile Workshop
-**File:** [workshop-security-patch-detailed.md](workshop-security-patch-detailed.md) (20KB)  
-**Duration:** 2-3 hours  
-**What you'll patch:** Express.js status app with security header hardening  
-**Skills learned:**
-- Brownfield patching workflow
-- Reverse engineering existing code
-- Defensive regression testing
-- Deployment rehearsal and rollback procedures
-- Preserving API contracts while fixing CVEs
+- **Only have time for one?** Do Security Patch. It is the shortest and cheapest, and it covers gates, testing and rollback.
+- **Want to see the most stages?** Do MVP. You can split it over two sittings.
+- **Preview** means the lab is still being validated. Its instructions were corrected after the last complete run, and the corrected replies have not been confirmed in Kiro yet. Expect small changes.
 
-### 3. Quick Reference Guide
-**File:** [workshop-quick-reference.md](workshop-quick-reference.md) (5KB)  
-One-page cheat sheets for both workflows, command reference, and decision tree for profile selection.
+The times are estimates for a person, and installing tools is extra. The credits are what our test runs used, so keep some in reserve for retries.
 
----
+> **Check your Kiro plan first.** The labs were tested with the `claude-opus-5.5` model. In December 2026 the free Kiro plan had 50 credits a month and did not include that model, and the Pro plan had 1,000 credits, which the MVP lab alone can use up. See [current Kiro pricing](https://kiro.dev/pricing/), or ask whoever manages Kiro in your organization.
 
-## ✅ Prerequisites
+## Set up
 
-Before starting any workshop, verify you have:
+You need macOS or Linux, a terminal, and basic knowledge of Git and HTTP. The test runs used macOS. Linux has not been tested, and neither has Windows with WSL.
+
+### 1. Install the tools
+
+| Tool | Version | Needed for |
+|---|---|---|
+| [Git](https://git-scm.com/downloads) | 2.28 or later | All labs |
+| [Kiro CLI](https://kiro.dev/docs/cli/installation/), signed in | 3.5.0 or later. Tested on 3.14.0. | All labs |
+| [AI-DLC](https://github.com/awslabs/aidlc-workflows#quick-start) | 2.11.4 or later. Tested on 2.11.4. | All labs |
+| [Node.js](https://nodejs.org/en/download) with npm | 24 or later | Security Patch and MVP |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/), or Python 3.12 | Any recent uv | Payments Security |
+| `python3` | Any version 3 | Payments Security |
+| Docker with Compose | Optional | The live checks in Payments Security |
+
+Sign in to Kiro with `kiro-cli login`, and check with `kiro-cli whoami`.
+
+The AI-DLC installer gives you the newest release, which may be later than the one we tested. The prompts may then look different. To match our runs exactly, run `aidlc use 2.11.4`. That changes the version for your whole machine, so check with your team if you already use AI-DLC.
+
+### 2. Get the labs
 
 ```bash
-# Required tools and versions
-node --version        # Need: v24.0.0 or later
-npm --version         # Any recent version
-git --version         # Need: 2.28 or later
-kiro-cli --version    # Need: 3.5.0 or later
-aidlc --version       # Need: 2.11.4 or later
-
-# Required access
-kiro-cli whoami       # Confirm signed in (not "signed out")
+git clone --recurse-submodules https://github.com/kangks/aidlc-payments-labs.git
+cd aidlc-payments-labs
 ```
 
-**Installation guides:**
-- AI-DLC: https://github.com/awslabs/aidlc-workflows#quick-start
-- Kiro CLI: https://kiro.dev/docs/cli/installation/
+`--recurse-submodules` also downloads the app for the Payments Security lab. If you cloned without it, run `git submodule update --init labs/vuln-bank`.
 
----
+### 3. Run the check for your lab
 
-## 🚀 Getting Started
+Run it from the `aidlc-payments-labs` folder. It installs nothing and does not start a workflow.
 
-### Quick Start (MVP Workshop)
+| Lab | Command |
+|---|---|
+| Security Patch | `sh workshop-runs/fixtures/security-patch/preflight.sh` |
+| MVP | `sh workshop-runs/fixtures/mvp-preflight.sh` |
+| Payments Security | `sh workshop-runs/fixtures/vuln-bank/preflight.sh` |
 
-1. **Check prerequisites** (see above)
-2. **Open the workshop:** [workshop-mvp-detailed.md](workshop-mvp-detailed.md)
-3. **Follow step-by-step** - start with Phase 0 (Initialization)
-4. **Budget 3-5 hours** uninterrupted time for interactive Kiro session
+The last line must start with `GO`. If you see `STOP`, fix the lines it names and run it again. A `WARN` line does not block you.
 
-### Quick Start (Security Patch Workshop)
+## Do the lab
 
-1. **Check prerequisites** (see above)
-2. **Open the workshop:** [workshop-security-patch-detailed.md](workshop-security-patch-detailed.md)
-3. **Follow step-by-step** - start with Phase 0 (Initialization)
-4. **Budget 2-3 hours** uninterrupted time for interactive Kiro session
+1. Open the lab page and follow it from the top. It has you create a separate working folder, so this repository stays clean.
+2. Keep the [quick reference](workshop-quick-reference.md) open for commands, gates and terms.
+3. Read before you approve. Each gate in the lab says what to check and when to block.
+4. Fill in the worksheet. It is your record of what you decided and what you proved.
+5. Finish when `/aidlc --status` shows `Completed`, then do the self-check at the end.
 
----
+You can stop at any time. Your work is saved in the lab folder. Start Kiro in that folder again and type `/aidlc` to continue. The labs create their folders under your system's temporary directory, which your computer may clear, so copy anything you want to keep.
 
-## 📖 Reference Materials
+Your wording will differ from the examples, because a model writes the prompts and documents. The decisions stay the same.
 
-Both workshops include:
-- ✅ **Working reference implementations** in [workshop-runs/reference/](workshop-runs/reference/)
-- ✅ **Captured execution transcripts** in [workshop-runs/captures/](workshop-runs/captures/)
-- ✅ **Expected test outputs and screenshots**
-- ✅ **Decision worksheets and QA checklists**
-- ✅ **Self-check exercises with answers**
+### Stay safe
 
-You can compare your results against these references at any point.
+- The Payments Security app is **vulnerable on purpose**. Run it on your own machine only, never deploy it, and never enter real data.
+- Use only synthetic data in every lab. No lab needs a cloud account, so refuse any request for cloud credentials.
+- Read each tool permission before you allow it. We have not tested the permission prompts that Kiro shows on a first-time setup, so you may see more of them than the lab describes.
 
----
+## Get help
 
-## 🎓 Learning Outcomes
+1. Look in the lab's troubleshooting section: [Security Patch](workshop-security-patch-detailed.md#5-when-something-goes-wrong) · [MVP](workshop-mvp-detailed.md#7-when-something-goes-wrong) · [Payments Security](workshop-payments-security-detailed.md#5-when-something-goes-wrong).
+2. Compare your run with [captured output from our runs](workshop-runs/captures/README.md).
+3. Read the [AI-DLC documentation](https://awslabs.github.io/aidlc-workflows/).
+4. Open a [GitHub issue](https://github.com/kangks/aidlc-payments-labs/issues) with the lab, the stage, the exact error and your tool versions. Issues are public, so remove names, home-folder paths, account details and tokens first.
 
-After completing these workshops, you will:
+## What has been tested
 
-1. ✅ Understand what AI-DLC is and how it works
-2. ✅ Explain the 5 phases and their purposes
-3. ✅ Make decisions at approval gates (Approve vs Request Changes)
-4. ✅ Understand QA compliance checkpoints
-5. ✅ Differentiate greenfield (MVP) vs brownfield (security-patch) workflows
-6. ✅ Apply these patterns to real work (sprint tasks, CVE fixes, spikes)
+Last updated 29 December 2026.
 
-**Quote from validation:**
-> "Define what survives reload and restart before API design. Otherwise a working browser demo could still lose the data it claims to retain."
+| Lab | Status |
+|---|---|
+| Security Patch | Completed in Kiro by an AI agent following the page, and rechecked by a second agent. Two wording fixes were made afterwards. No command or reply changed. |
+| MVP | Completed in Kiro by an AI agent following the page (18 of 18 stages, 41 of 41 tests, 2 h 23 min, 840 credits), and rechecked by a second agent. Four text fixes were made afterwards and have not been rerun. |
+| Payments Security | **Preview.** The workflow completed in Kiro, but a review then found problems in the page. They are fixed, and the edited replies have not been confirmed in Kiro yet. |
 
-This captures AI-DLC's rigor: **verify acceptance criteria early and explicitly**.
+What this does not cover: no human learner has been timed, every run was on macOS with one model, and first-time Kiro permission prompts were not tested.
 
----
+## What is in this repository
 
-## 🏢 For Payments/Fintech Teams
+| Path | Contents |
+|---|---|
+| `workshop-*-detailed.md` | The three labs |
+| [`workshop-quick-reference.md`](workshop-quick-reference.md) | Commands, gates and terms on one page |
+| [`workshop-runs/fixtures/`](workshop-runs/fixtures/) | Starting apps and check scripts that the labs use |
+| [`workshop-runs/reference/`](workshop-runs/reference/) | A finished Security Patch, for comparison |
+| [`workshop-runs/captures/`](workshop-runs/captures/README.md) | Output from our test runs |
+| `labs/vuln-bank` | The vulnerable payments app, as a [Git submodule](https://github.com/kangks/vuln-bank) |
+| [`docs/history/`](docs/history/README.md) | Records of earlier versions. Not needed for the labs. |
 
-These workshops are designed specifically for payments and fintech engineering teams:
+## Licence and credits
 
-- **MVP Lab:** Build new payment features, internal tools, or microservices
-- **Security Patch Lab:** Fix CVEs, harden APIs, patch vulnerabilities in production services
-- **QA Compliance:** Built-in checkpoints for PCI-DSS, SOC2, and regulatory requirements
-- **Real Examples:** Working with Express.js, Node.js, SQLite (common in payment processing)
-
-**Apply to real work:**
-- Sprint feature development → Use MVP workflow
-- Security vulnerability fixes → Use Security Patch workflow
-- Proof of concepts → Use PoC profile (see official docs)
-- Production features → Use Feature or Enterprise profiles (see official docs)
-
----
-
-## 🧭 Delivery Guides
-
-- [doit-aidlc-workshop.md](doit-aidlc-workshop.md) - Foundation and application formats
-- [doit-aidlc-workshop-inperson.md](doit-aidlc-workshop-inperson.md) - Two-day in-person guide
-- [AI-DLC-PRESENTATION.md](AI-DLC-PRESENTATION.md) - Slides
-
----
-
-## 📞 Support
-
-For questions or issues with these workshops:
-
-1. **Check the Quick Reference** ([workshop-quick-reference.md](workshop-quick-reference.md))
-2. **Review Common Issues section** in each workshop
-3. **Consult official AI-DLC docs:** https://awslabs.github.io/aidlc-workflows/
-4. **Review the captures** in [workshop-runs/captures/](workshop-runs/captures/README.md)
-
----
-
-## ✅ Validation
-
-- [workshop-validation-report.md](workshop-validation-report.md) - Static analysis
-- Captured evidence: [workshop-runs/captures/](workshop-runs/captures/README.md)
-
----
-
-## 📄 License
-
-These workshops are based on the open-source [AI-DLC workflows](https://github.com/awslabs/aidlc-workflows) project by AWS Labs.
-
----
-
-## 🙏 Acknowledgments
-
-- **AI-DLC Team @ AWS Labs** - For the excellent workflow framework
-- **Validation Agents** - For thorough testing and improvement recommendations
-
----
-
-**Ready to start?** Open [workshop-mvp-detailed.md](workshop-mvp-detailed.md) or [workshop-security-patch-detailed.md](workshop-security-patch-detailed.md) and begin your AI-DLC journey! 🚀
+This repository does not have a licence file yet. AI-DLC is a project of AWS Labs under the [MIT-0 licence](https://github.com/awslabs/aidlc-workflows/blob/main/LICENSE). The payments app is a fork of [Commando-X/vuln-bank](https://github.com/Commando-X/vuln-bank) under the [MIT licence](https://github.com/kangks/vuln-bank/blob/lab/LICENSE.md). This repository is not an official AWS or Kiro product.

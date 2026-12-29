@@ -1,0 +1,105 @@
+# Payments security lab: checks from the live run
+# Baseline a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0. Card numbers and API keys are masked by live-check.py. All data is synthetic.
+
+## BEFORE: ownership.check.py
+test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b) ... FAIL
+test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a) ... FAIL
+test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt) ... $LAB/merchant_payments.py:39: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same) ... FAIL
+test_keep_1_a_reads_own (__main__.Ownership.test_keep_1_a_reads_own) ... ok
+test_keep_2_b_reads_own (__main__.Ownership.test_keep_2_b_reads_own) ... ok
+test_keep_3_a_reads_own_with_jwt (__main__.Ownership.test_keep_3_a_reads_own_with_jwt) ... ok
+test_keep_4_no_credentials (__main__.Ownership.test_keep_4_no_credentials) ... ok
+test_keep_5_plain_list_is_own_only (__main__.Ownership.test_keep_5_plain_list_is_own_only) ... ok
+test_keep_6_other_payment_by_id (__main__.Ownership.test_keep_6_other_payment_by_id) ... ok
+FAIL: test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b)
+AssertionError: 200 != 403
+FAIL: test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a)
+AssertionError: 200 != 403
+FAIL: test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt)
+AssertionError: 200 != 403
+FAIL: test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same)
+AssertionError: Tuples differ: (200, b'{"debug_info":{"looked_up_by_merch[207 chars]}\n') != (403, b'{"debug_info":{"looked_up_by_merch[474 chars]}\n')
+Ran 10 tests in 0.009s
+FAILED (failures=4)
+
+## BEFORE: run-live.sh 8101 vulnerable
+commit: a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0, merchant_payments.py unchanged
+published: web 127.0.0.1:8101->5000/tcp
+bookstore is merchant 1, pwnshop is merchant 2
+PASS  bookstore reads its own payments, API key: HTTP 200
+PASS  bookstore reads its own payments, token: HTTP 200
+PASS  pwnshop reads its own payments, API key: HTTP 200
+PASS  no credentials are refused: HTTP 401
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, API key: HTTP 200
+      leaked: {"amount": 20.0, "authorization_code": "AUTH-LAB-B", "card_id": 1, "card_number": "************1111", "created_at": "2026-12-29 09:11:23.833517", "currency": "USD", "failure_reason": null, "id": 2, "merchant_id": 2, "merchant_name": "PwnShop", "merchant_order_id": "ORDER-B", "payment_status": "completed"}
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, token: HTTP 200
+PASS: vulnerable behaviour on port 8101
+removed containers, data and image for lab-vuln-bank-8101
+
+## AFTER: ownership.check.py
+test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b) ... ok
+test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a) ... ok
+test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt) ... ok
+test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same) ... ok
+test_keep_1_a_reads_own (__main__.Ownership.test_keep_1_a_reads_own) ... ok
+test_keep_2_b_reads_own (__main__.Ownership.test_keep_2_b_reads_own) ... ok
+test_keep_3_a_reads_own_with_jwt (__main__.Ownership.test_keep_3_a_reads_own_with_jwt) ... ok
+test_keep_4_no_credentials (__main__.Ownership.test_keep_4_no_credentials) ... ok
+test_keep_5_plain_list_is_own_only (__main__.Ownership.test_keep_5_plain_list_is_own_only) ... ok
+test_keep_6_other_payment_by_id (__main__.Ownership.test_keep_6_other_payment_by_id) ... ok
+Ran 10 tests in 0.007s
+OK
+
+## AFTER: the new tests run against the old code
+FAIL: test_payment_merchant_id_lookup_forbids_another_merchants_payments (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_forbids_another_merchants_payments) (auth_method='api_key')
+AssertionError: 200 != 403
+FAIL: test_payment_merchant_id_lookup_forbids_another_merchants_payments (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_forbids_another_merchants_payments) (auth_method='jwt')
+AssertionError: 200 != 403
+FAIL: test_payment_merchant_id_lookup_forbids_unknown_merchant_id (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_forbids_unknown_merchant_id) (auth_method='api_key')
+AssertionError: 200 != 403
+FAIL: test_payment_merchant_id_lookup_forbids_unknown_merchant_id (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_forbids_unknown_merchant_id) (auth_method='jwt')
+AssertionError: 200 != 403
+Ran 24 tests in 0.679s
+FAILED (failures=4)
+
+## AFTER: run-live.sh 8101 fixed
+commit: a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0, merchant_payments.py has uncommitted changes
+published: web 127.0.0.1:8101->5000/tcp
+bookstore is merchant 1, pwnshop is merchant 2
+PASS  bookstore reads its own payments, API key: HTTP 200
+PASS  bookstore reads its own payments, token: HTTP 200
+PASS  pwnshop reads its own payments, API key: HTTP 200
+PASS  no credentials are refused: HTTP 401
+PASS  bookstore is refused pwnshop's payments, API key: HTTP 403
+PASS  an unknown ID looks identical, API key: HTTP 403
+PASS  bookstore is refused pwnshop's payments, token: HTTP 403
+PASS  an unknown ID looks identical, token: HTTP 403
+PASS: fixed behaviour on port 8101
+removed containers, data and image for lab-vuln-bank-8101
+
+## ROLLBACK: ownership.check.py on the baseline
+FAIL: test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b)
+AssertionError: 200 != 403
+FAIL: test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a)
+AssertionError: 200 != 403
+FAIL: test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt)
+AssertionError: 200 != 403
+FAIL: test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same)
+AssertionError: Tuples differ: (200, b'{"debug_info":{"looked_up_by_merch[207 chars]}\n') != (403, b'{"debug_info":{"looked_up_by_merch[474 chars]}\n')
+Ran 10 tests in 0.010s
+FAILED (failures=4)
+
+## ROLLBACK: run-live.sh 8102 vulnerable
+commit: a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0, merchant_payments.py unchanged
+published: web 127.0.0.1:8102->5000/tcp
+bookstore is merchant 1, pwnshop is merchant 2
+PASS  bookstore reads its own payments, API key: HTTP 200
+PASS  bookstore reads its own payments, token: HTTP 200
+PASS  pwnshop reads its own payments, API key: HTTP 200
+PASS  no credentials are refused: HTTP 401
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, API key: HTTP 200
+      leaked: {"amount": 20.0, "authorization_code": "AUTH-LAB-B", "card_id": 1, "card_number": "************1111", "created_at": "2026-12-29 10:03:25.763945", "currency": "USD", "failure_reason": null, "id": 2, "merchant_id": 2, "merchant_name": "PwnShop", "merchant_order_id": "ORDER-B", "payment_status": "completed"}
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, token: HTTP 200
+PASS: vulnerable behaviour on port 8102
+removed containers, data and image for lab-vuln-bank-8102

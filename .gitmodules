@@ -1,0 +1,3 @@
+[submodule "labs/vuln-bank"]
+	path = labs/vuln-bank
+	url = https://github.com/kangks/vuln-bank.git

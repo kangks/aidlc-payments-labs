@@ -1,26 +1,27 @@
-# MacOS
+# macOS
 .DS_Store
 
 # Node
 node_modules/
 npm-debug.log*
+# The Security Patch lab ships its lockfile as npm-lock.fixture.json and copies it
+# to package-lock.json in the learner's own folder, so this rule hides nothing it needs.
 package-lock.json
 
-# Temporary files
+# Python
+__pycache__/
+.venv/
+
+# Local files
 *.tmp
 *.temp
 .env.local
+.claude/
 
-# AI-DLC workspace files (from workshop execution)
-aidlc/
-
-# Workshop execution artifacts
-workshop-runs/*/node_modules/
-workshop-runs/*/package-lock.json
-workshop-runs/mvp/.git/
-workshop-runs/security-patch/.git/
-workshop-runs/kiro-check/.git/
-
-# Temp directories from workshop execution
-/var/
-aidlc-repo/
+# AI-DLC records and tool files made by running a lab inside this checkout
+/aidlc/
+/.kiro/
+/aidlc-repo/
+/workshop-runs/kiro-check/
+/workshop-runs/mvp/
+/workshop-runs/security-patch/
