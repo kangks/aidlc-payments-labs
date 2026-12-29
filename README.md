@@ -127,6 +127,14 @@ What this does not cover: no human learner has been timed, every run was on macO
 | `labs/vuln-bank` | The vulnerable payments app, as a [Git submodule](https://github.com/kangks/vuln-bank) |
 | [`docs/history/`](docs/history/README.md) | Records of earlier versions. Not needed for the labs. |
 
-## Licence and credits
+## Licence
 
-This repository does not have a licence file yet. AI-DLC is a project of AWS Labs under the [MIT-0 licence](https://github.com/awslabs/aidlc-workflows/blob/main/LICENSE). The payments app is a fork of [Commando-X/vuln-bank](https://github.com/Commando-X/vuln-bank) under the [MIT licence](https://github.com/kangks/vuln-bank/blob/lab/LICENSE.md). This repository is not an official AWS or Kiro product.
+This repository's own material is under [MIT-0](LICENSE) (MIT No Attribution). You can use, change, share and sell it, and you do not have to credit us.
+
+MIT-0 covers only our own material. Third-party material keeps its own terms:
+
+- **Payments app:** `labs/vuln-bank` is a fork of [Commando-X/vuln-bank](https://github.com/Commando-X/vuln-bank) under the [MIT licence](https://github.com/kangks/vuln-bank/blob/lab/LICENSE.md), which requires you to keep its copyright and licence notice. The same terms apply to the app code quoted in [`vuln-bank-live-patch.diff`](workshop-runs/captures/vuln-bank-live-patch.diff) and anywhere else in this repository.
+- **AI-DLC:** a project of AWS Labs, also under [MIT-0](https://github.com/awslabs/aidlc-workflows/blob/main/LICENSE). Our captures contain text from its templates and output.
+- **npm and Python packages:** the labs download these, including Express. Each package has its own licence.
+
+This repository is not an official AWS or Kiro product.
