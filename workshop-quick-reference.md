@@ -4,7 +4,7 @@ Keep this open while you work. It is a reminder, not a replacement for the lab p
 
 ## The three labs
 
-| | [Security Patch](workshop-security-patch-detailed.md) | [MVP](workshop-mvp-detailed.md) | [Payments Security](workshop-payments-security-detailed.md) (preview) |
+| | [Security Patch](workshop-security-patch-detailed.md) | [MVP](workshop-mvp-detailed.md) | [Payments Security](workshop-payments-security-detailed.md) |
 |---|---|---|---|
 | Starting point | Existing Express app | Empty folder | Existing Python payments API |
 | Profile | `security-patch` | `mvp` | `security-patch` |

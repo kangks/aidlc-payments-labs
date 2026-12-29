@@ -28,11 +28,10 @@ We suggest this order. Each lab also works by itself.
 |---:|---|---|---:|---:|
 | 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 216 |
 | 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 850 to 1,050 |
-| 3 | [**Payments Security**](workshop-payments-security-detailed.md) (**preview**) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 266 to 275 |
+| 3 | [**Payments Security**](workshop-payments-security-detailed.md) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 266 to 275 |
 
 - **Only have time for one?** Do Security Patch. It is the shortest and cheapest, and it covers gates, testing and rollback.
 - **Want to see the most stages?** Do MVP. You can split it over two sittings.
-- **Preview** means the lab is still being validated. Its instructions were corrected after the last complete run, and the corrected replies have not been confirmed in Kiro yet. Expect small changes.
 
 The times are estimates for a person, and installing tools is extra. The credits are what our test runs used, so keep some in reserve for retries.
 
@@ -112,7 +111,7 @@ Last updated 29 December 2026.
 |---|---|
 | Security Patch | Completed in Kiro by an AI agent following the page, and rechecked by a second agent. Two wording fixes were made afterwards. No command or reply changed. |
 | MVP | Completed in Kiro by an AI agent following the page (18 of 18 stages, 41 of 41 tests, 2 h 23 min, 840 credits), and rechecked by a second agent. Four text fixes were made afterwards and have not been rerun. |
-| Payments Security | **Preview.** The workflow completed in Kiro, but a review then found problems in the page. They are fixed, and the edited replies have not been confirmed in Kiro yet. |
+| Payments Security | A full run followed the page to `Status: Completed` and passed independent review (269 credits). Text fixes were made afterwards; the tests-first reply at gate 3.5 has not been typed in this lab. |
 
 What this does not cover: no human learner has been timed, every run was on macOS with one model, and first-time Kiro permission prompts were not tested.
 

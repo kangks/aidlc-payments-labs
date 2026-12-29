@@ -8,7 +8,7 @@ In every run an automated operator or AI agent typed the learner's replies. No h
 |---|---|---|---|
 | [Security Patch](../../workshop-security-patch-detailed.md) | [Gate record and final status](security-patch-live-finish.md) | [Before, after and rollback](security-patch-live-checks.txt) | [Patch](security-patch-live-patch.diff) |
 | [MVP](../../workshop-mvp-detailed.md) | [Full transcript](mvp-self-service-kiro.md) (long) | [Final state, tests and browser checks](mvp-self-service-final.txt) | Not captured. See the [small working version](../fixtures/mvp-task-timer/) |
-| [Payments Security](../../workshop-payments-security-detailed.md) (preview) | [Gate record and final status](vuln-bank-live-run.md) | [Before, after and rollback](vuln-bank-live-checks.txt) · [How the app is contained](vuln-bank-hardening.txt) | [Patch](vuln-bank-live-patch.diff) |
+| [Payments Security](../../workshop-payments-security-detailed.md) | [Gate record and final status](vuln-bank-live-run.md) | [Before, after and rollback](vuln-bank-live-checks.txt) · [How the app is contained](vuln-bank-hardening.txt) | [Patch](vuln-bank-live-patch.diff) |
 
 Each file comes from one complete run of that lab. The labs were edited afterwards, so some replies in the captures differ from the current pages. Each lab lists what was tested at the end of its page.
 

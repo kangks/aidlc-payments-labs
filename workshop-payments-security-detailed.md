@@ -2,8 +2,6 @@
 
 [All labs and setup](README.md)
 
-> **Preview: still being validated.** The workflow on this page was completed in Kiro. A review then found problems in the page, and they were fixed. The edited replies have not been confirmed in Kiro yet, so expect small changes. If a reply does not fit what Kiro shows you, answer from the [ownership policy](#ownership-policy-for-this-lab).
-
 ## 1. Overview · 5 minutes
 
 **The ticket:** "A merchant reports that changing the number in the payments URL shows another shop's payments."
@@ -14,7 +12,7 @@ You will prove that report against a small banking and payments API, fix it with
 
 You can finish this lab alone using only this page. All data is synthetic, and you need no cloud account. Docker is optional: every block marked **Live** has a Python check that proves the same rule without it.
 
-**Allow 3 hours.** The Kiro part took 52 to 63 minutes from kickoff to finish in our test runs, but the tester answered every prompt within a minute or so. The rest is your reading, review and rework time. No first-time participant has been timed yet, so the table is an estimate.
+**Allow 3 hours.** The Kiro part took 48 to 63 minutes from kickoff to finish in our test runs, but the tester answered every prompt within a minute or so. The rest is your reading, review and rework time. No first-time participant has been timed yet, so the table is an estimate.
 
 | Part | Time |
 |---|---:|
@@ -162,7 +160,7 @@ PASS: vulnerable behaviour on port 8101
 **Pause and read.** All 21 project tests passed, yet the leak is real. Find out why:
 
 ```bash
-grep -n -A 28 'def test_payment_merchant_id_lookup' "$LAB/tests/test_merchant_payments.py"
+grep -n -A 24 'def test_payment_merchant_id_lookup' "$LAB/tests/test_merchant_payments.py"
 ```
 
 Read the last three lines, then answer in your worksheet: **why was the suite green?** The test logs in as merchant 1, asks for merchant 2, and *requires* a 200 with merchant 2's payments. The test protects the bug, so fixing the bug must turn it red.
@@ -212,7 +210,7 @@ Kiro works for several minutes at a time. `1 agent running` means it is busy, so
 
 Kiro may also ask whether to keep one of your corrections for next time. Answer **No** in this lab.
 
-**When Kiro asks to run a command,** it shows a menu like this. How many you see varies from run to run:
+**When Kiro asks to run a command,** it shows a menu like this. How many you see varies from run to run. Our test machine already allowed many commands, so you may see more prompts than we did. Use the table below for each one:
 
 ```text
 <what the command is for> requires approval
@@ -220,6 +218,7 @@ shell → <the full command>
 ❯ Allow once
   Deny once
   Create allow rule to approve future similar actions
+  Create deny rule to block future similar actions
 ```
 
 Read the line after `shell →`, not only the description above it. Then decide:
@@ -274,17 +273,18 @@ If the summary is complete, choose **Looks correct**. If something is missing, s
 Request changes: the own-ID, other-merchant and unknown-ID tests must each use both API key and token login. An unknown ID returns the same 403 and body as another merchant's ID. Missing credentials stay 401. GET /api/v1/payments and GET /api/v1/payments/<id> are unchanged. Only merchant_payments.py and tests/test_merchant_payments.py change. Other flaws are recorded as open risks, not fixed.
 ```
 
-Questions vary from run to run. These were ours:
+Questions vary from run to run. These came up in our runs:
 
 | Question | Our answer | Reason |
 |---|---|---|
 | Should the tests also use token login? | Yes, in each of the three tests. | The baseline leaked through both. |
+| Should the two deployment stages be skipped or kept? | Keep them, and only record that there is no deployment target. | You skip them yourself in Phase 4. |
 | What should the inverted test be called? | `test_payment_merchant_id_lookup_forbids_another_merchants_payments` | The rename stays easy to trace. |
 
 | | |
 |---|---|
 | **SE action** | Read `requirements.md` and every review finding Kiro lists. |
-| **QA check** | Every row of the ownership policy has its own testable requirement. Only the refusals must fail before the fix. Only two files change. |
+| **QA check** | Every row of the ownership policy has its own testable requirement. If it says which tests fail before the fix, only the refusals may. Only two files change. |
 | **Block if** | A policy row is missing from the requirements, the new tests leave out token login or the unknown ID, or the draft says every new test must fail first. |
 
 **Worked example of a blocked gate.** Our reviewer raised four findings and called all of them Minor. R-02 was a gap that your ten ownership checks do not cover either, so we sent the draft back and fixed all four together:
@@ -304,6 +304,8 @@ Questions vary from run to run. These were ours:
 | Minor, and only a missing project test, for a rule that one of your ten ownership checks covers | You may accept it: `Approve. Accept <ID> as a recorded risk because my ownership check <test name> covers it.` |
 | Minor, and only a missing project test, for a policy rule that none of the ten covers | `Request Changes: fix <ID>. <what must change>` |
 | Minor, with no effect on the policy | `Approve. Accept <ID> as a recorded risk because <reason>.` |
+
+If you have both kinds, send one `Request Changes` naming only the findings that must be fixed. When the gate returns, accept the rest: `Approve. Accept <IDs> as recorded risks because <reason>.`
 
 The test names are in `$EVID/ownership-before.txt`. Do not reply "Approve, but fix …". Kiro moves to the next stage at once and does not show the gate again.
 
@@ -349,7 +351,8 @@ You approve the **plan** before code is written, because changing a plan is chea
 |---|---|
 | **SE action** | Open `code-generation-plan.md`. |
 | **QA check** | Two files only. The tests change and run **before** the fix. The old test is renamed and inverted, not deleted. The check compares with the logged-in merchant, before the payment query. |
-| **Reply** | `Approve Plan` |
+| **Block if** | Any QA check fails. Kiro often plans the fix first. Reply `Request Changes: write the tests first and run them on the unpatched app before editing merchant_payments.py.` Reopen the plan and check it again. |
+| **Reply** | `Approve Plan`, once every check passes |
 
 **Then, the result.** Before you answer, open a second terminal, run your saved `lab.env` line, and check the work yourself.
 
@@ -379,7 +382,7 @@ echo "OWNERSHIP CHECKS OK" || echo "OWNERSHIP CHECKS FAILED: request changes"
 grep -E '^(FAIL:|Ran|FAILED|OK)' "$EVID/ownership-after.txt"
 ```
 
-Expect `OK` from the suite with more than 21 tests and nothing skipped (ours ran 24), then `OWNERSHIP CHECKS OK` and `Ran 10 tests`.
+Expect `OK` from the suite with more than 21 tests and nothing skipped (our runs had 23 and 24), then `OWNERSHIP CHECKS OK` and `Ran 10 tests`.
 
 **Check 3: do the new tests catch the old bug?** The old suite was green while the app leaked. This block runs the *new* tests against the *old* code, in a temporary copy. They must fail.
 
@@ -439,7 +442,7 @@ With the Build and Test gate still open, the SE types in Kiro:
 /aidlc --skip deployment-pipeline,deployment-execution
 ```
 
-Expect `I skipped Deployment Pipeline and Deployment Execution`, and a reminder that the Build and Test question is still open. Type `/aidlc --status` to confirm: `Completion` is now `4/5 stages (80%)`.
+Expect a message that Deployment Pipeline and Deployment Execution were skipped, and that Build and Test still needs your approval. Type `/aidlc --status` to confirm: `Completion` is now `4/5 stages (80%)`.
 
 #### Step 2: rehearse a rollback
 
@@ -572,7 +575,7 @@ Your evidence is in `$EVID`. Kiro's records are in `$LAB/aidlc/spaces/default/in
 1. **Why was the suite green while the app leaked?** One test required the leak. A green suite only shows that the code does what the tests ask.
 2. **Why 403 for an ID that does not exist?** A different answer would tell the caller which merchants exist.
 3. **Why run the new tests against the old code?** A test that cannot fail on the bug does not protect you from it.
-4. **Why were your ten checks needed as well?** The project's fake data store always logs you in as merchant 1, so it cannot test merchant B reading merchant A.
+4. **Why were your ten checks needed as well?** The project's original fake data store always logs you in as merchant 1, so it could not test merchant B reading merchant A. Kiro may extend it, but then Kiro wrote both the fix and its tests. Your ten checks are independent of both.
 5. **Is merchant isolation fixed?** No. One route is closed to a merchant who changes the ID. The login itself can still be fooled.
 
 ## 7. Next steps
@@ -585,7 +588,7 @@ Your evidence is in `$EVID`. Kiro's records are in `$LAB/aidlc/spaces/default/in
 
 ## Execution evidence
 
-The expected outputs on this page come from a live Kiro run that reached `Status: Completed`. An AI test operator typed the learner's replies. Some text on this page changed after that run: the 2.1 reply now names all six passing checks, the 3.2 reply now also lists forged tokens and the API key in `debug_info`, and the reply for an incomplete 2.3 summary is new. The `activate` line was added partway, before the code plan was approved.
+The expected outputs on this page come from a live Kiro run that reached `Status: Completed`. An AI test operator typed the learner's replies. A second full run followed this page from start to finish and also reached `Status: Completed`. It confirmed the 2.1 and 3.2 replies word for word, and a shortened form of the 2.3 summary reply. The tests-first reply at gate 3.5 was added afterwards. The same sentence worked in the Security Patch lab, but it has not been typed in this one. No human learner has been timed, and first-time Kiro permission prompts were not tested.
 
 - [Gate record, replies and final status](workshop-runs/captures/vuln-bank-live-run.md)
 - [Before, after and rollback checks](workshop-runs/captures/vuln-bank-live-checks.txt)
