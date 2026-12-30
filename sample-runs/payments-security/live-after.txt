@@ -1,0 +1,13 @@
+commit: a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0, merchant_payments.py has uncommitted changes
+published: web 127.0.0.1:8101->5000/tcp
+bookstore is merchant 1, pwnshop is merchant 2
+PASS  bookstore reads its own payments, API key: HTTP 200
+PASS  bookstore reads its own payments, token: HTTP 200
+PASS  pwnshop reads its own payments, API key: HTTP 200
+PASS  no credentials are refused: HTTP 401
+PASS  bookstore is refused pwnshop's payments, API key: HTTP 403
+PASS  an unknown ID looks identical, API key: HTTP 403
+PASS  bookstore is refused pwnshop's payments, token: HTTP 403
+PASS  an unknown ID looks identical, token: HTTP 403
+PASS: fixed behaviour on port 8101
+removed containers, data and image for lab-vuln-bank-8101

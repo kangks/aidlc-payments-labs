@@ -1,0 +1,15 @@
+Ticket, intent and baseline commit: Header hardening; 261230-security-headers; 5441f0770970f3446ebd7328a7ae98e1adf55cc3
+Candidate patch ID and files changed: e15efd70b539765368cf746dc34b9000fafd2242; server.cjs (+2), server.test.cjs (+47). Dependencies unchanged.
+Existing contract: /health 200 application/json; charset=utf-8; /about 200 text/html; charset=utf-8; bodies unchanged
+Requirement -> test -> before -> after:
+  No X-Powered-By on /health, /about, 404, 500 -> header-policy.check.cjs -> 0 of 4 -> 4 of 4
+  nosniff on /health, /about -> same -> 0 of 2 -> 2 of 2
+  nosniff on 404, 500 -> same -> 2 of 2 -> 2 of 2
+  Status, media type, body kept -> compatibility checks -> 2 of 2 -> 2 of 2
+Change requested, why, and result: 2.1 headers recorded as measured (done); 2.3 R-01 test could not fail (FR3.6 added); 3.2 R-02 check had no threshold (NFR4.1 made concrete); 3.5 plan was test-after (tests first).
+Gate decisions, reviewer and accepted risks: all approved, solo. Accepted 2.3 R-02..R-04; 3.2 R-01..R-03; 3.5 R-01..R-03. 500 page shows stack trace.
+Release target or skip reason: 4.1 and 4.3 skipped; no deployment target and no CD.
+Smoke results, rollback trigger and rollback impact: candidate PASS on 3100; baseline PASS on 3101. Trigger: /health or /about changes status, type or body. Rollback restores service and removes the fix; needs its own approval.
+Final AI-DLC status: Completed, 5/5 stages (100%). Nothing deployed.
+QA sign-off: all 7 boxes checked.
+Handoff exercise: profile security-patch; key QA gate 3.5 (plan and result); QA owns evidence; PR links intent, requirement, before/after results, diff, rollback decision.

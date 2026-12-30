@@ -1,0 +1,62 @@
+test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b) ... FAIL
+test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a) ... FAIL
+test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt) ... FAIL
+test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same) ... FAIL
+test_keep_1_a_reads_own (__main__.Ownership.test_keep_1_a_reads_own) ... ok
+test_keep_2_b_reads_own (__main__.Ownership.test_keep_2_b_reads_own) ... ok
+test_keep_3_a_reads_own_with_jwt (__main__.Ownership.test_keep_3_a_reads_own_with_jwt) ... ok
+test_keep_4_no_credentials (__main__.Ownership.test_keep_4_no_credentials) ... ok
+test_keep_5_plain_list_is_own_only (__main__.Ownership.test_keep_5_plain_list_is_own_only) ... ok
+test_keep_6_other_payment_by_id (__main__.Ownership.test_keep_6_other_payment_by_id) ... ok
+
+======================================================================
+FAIL: test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/ownership.check.py", line 60, in test_deny_1_a_reads_b
+    def test_deny_1_a_reads_b(self): self.denied(self.get("/merchant_id/2", self.key(1)), "ORDER-B")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<evidence>/ownership.check.py", line 56, in denied
+    self.assertEqual(r.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/ownership.check.py", line 61, in test_deny_2_b_reads_a
+    def test_deny_2_b_reads_a(self): self.denied(self.get("/merchant_id/1", self.key(2)), "ORDER-A")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<evidence>/ownership.check.py", line 56, in denied
+    self.assertEqual(r.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/ownership.check.py", line 62, in test_deny_3_a_reads_b_with_jwt
+    def test_deny_3_a_reads_b_with_jwt(self): self.denied(self.get("/merchant_id/2", self.jwt(1)), "ORDER-B")
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<evidence>/ownership.check.py", line 56, in denied
+    self.assertEqual(r.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/ownership.check.py", line 65, in test_deny_4_unknown_id_looks_the_same
+    self.assertEqual((unknown.status_code, unknown.data), (403, known.data))
+AssertionError: Tuples differ: (200, b'{"debug_info":{"looked_up_by_merch[207 chars]}\n') != (403, b'{"debug_info":{"looked_up_by_merch[474 chars]}\n')
+
+First differing element 0:
+200
+403
+
+Diff is 850 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.011s
+
+FAILED (failures=4)

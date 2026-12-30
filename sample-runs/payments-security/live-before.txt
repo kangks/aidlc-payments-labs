@@ -1,0 +1,12 @@
+commit: a2e42f9782d5ee1d71f209ebcaf6c9e649d581a0, merchant_payments.py unchanged
+published: web 127.0.0.1:8101->5000/tcp
+bookstore is merchant 1, pwnshop is merchant 2
+PASS  bookstore reads its own payments, API key: HTTP 200
+PASS  bookstore reads its own payments, token: HTTP 200
+PASS  pwnshop reads its own payments, API key: HTTP 200
+PASS  no credentials are refused: HTTP 401
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, API key: HTTP 200
+      leaked: {"amount": 20.0, "authorization_code": "AUTH-LAB-B", "card_id": 1, "card_number": "************1111", "created_at": "2026-12-30 03:40:48.066069", "currency": "USD", "failure_reason": null, "id": 2, "merchant_id": 2, "merchant_name": "PwnShop", "merchant_order_id": "ORDER-B", "payment_status": "completed"}
+PASS  LEAK: bookstore reads pwnshop's ORDER-B, token: HTTP 200
+PASS: vulnerable behaviour on port 8101
+removed containers, data and image for lab-vuln-bank-8101

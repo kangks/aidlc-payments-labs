@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Timer</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Task Timer</h1>
+    </header>
+    <main>
+      <section aria-labelledby="current-heading">
+        <h2 id="current-heading">Current session</h2>
+        <p id="status-line" role="status" aria-live="polite" tabindex="-1" data-testid="timer-status-line">Loading...</p>
+        <p id="elapsed-line" data-testid="timer-elapsed-line" hidden></p>
+        <div class="controls">
+          <button id="start-button" type="button" data-testid="timer-start-button" disabled>Start</button>
+          <button id="stop-button" type="button" data-testid="timer-stop-button" disabled>Stop</button>
+        </div>
+        <div class="message-row">
+          <p id="message-line" aria-live="polite" data-testid="timer-message-line"></p>
+          <button id="retry-button" type="button" data-testid="timer-retry-button" hidden>Retry</button>
+        </div>
+      </section>
+      <section aria-labelledby="history-heading">
+        <h2 id="history-heading">History<span id="history-suffix"></span></h2>
+        <p id="history-empty" data-testid="history-empty" hidden>No sessions yet</p>
+        <ol id="history-list" data-testid="history-list"></ol>
+      </section>
+    </main>
+  </body>
+</html>

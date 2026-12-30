@@ -1,0 +1,56 @@
+npm notice run task-timer@1.0.0 ci:local
+npm notice run node scripts/ci-local.js
+ci:local: verifying commit 8ddefdd6f524cfee20a54f4f9b626e856e8a9a1f in a clean clone
+npm notice run task-timer@1.0.0 verify
+npm notice run node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-lines=80 test/*.test.js
+✔ every module in src/ loads (16.6815ms)
+✔ package.json declares no dependencies or devDependencies (0.468875ms)
+✔ package.json requires Node.js 24 or later (0.062084ms)
+✔ Startup prints exactly one line with the 127.0.0.1 address, and the server answers there (132.805083ms)
+✔ With no data/ folder the default database is created; TASK_TIMER_DB inside is used (196.068708ms)
+✔ Startup failures print exactly one line and exit non-zero (517.197083ms)
+✔ Completed sessions and a running session survive a restart; Stop measures from the start (249.756417ms)
+✔ SIGTERM ends the server with exit code 0 and the running session stays running (266.772ms)
+✔ GET /api/state returns running, history and serverNow (14.407542ms)
+✔ Start then Stop reply 200 with the new state (4.852375ms)
+✔ Start while running and Stop while idle reply 409 with the reason and the state (6.815125ms)
+✔ Two Start requests together give one 200 and one 409; two Stops likewise (6.654959ms)
+✔ A foreign Origin on Start and Stop gives 403; own Origin and no Origin succeed (7.471666ms)
+✔ Unknown path gives 404 and wrong method gives 405, both changing nothing (4.978875ms)
+✔ The page file is served; paths outside public/ and malformed encodings give 404 (5.730834ms)
+✔ A request body with a start time is ignored (2.53875ms)
+✔ A store that fails once gives 500 and one error line; the next request succeeds (3.570625ms)
+✔ Ordinary requests, including rejections, print nothing (6.119416ms)
+✔ close() can be called twice and leaves the store closed (1.668959ms)
+✔ readSettings: defaults, bad PORT, and TASK_TIMER_DB inside and outside the folder (0.718708ms)
+✔ Start when idle records startedAt = now (2.950458ms)
+✔ Start while running is rejected and changes nothing (1.645042ms)
+✔ Stop at T plus 5,000 gives stop T plus 5,000 and duration 5,000 (2.11175ms)
+✔ Stop when idle is rejected and changes nothing (2.870166ms)
+✔ Stop with a clock earlier than the start gives stop = start and duration 0 (2.197208ms)
+✔ History is newest start first, higher id first on a tie (4.51025ms)
+✔ A running session is not in the history; an empty store gives an empty list (3.634416ms)
+✔ Reopening the same file returns completed and running sessions unchanged (4.981667ms)
+✔ A missing folder is created; a file that is not SQLite fails to open (3.310208ms)
+✔ An error inside a transaction rolls back and the store stays usable (2.299875ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1510.717167
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------------------------------------------
+ℹ src                |        |          |         |
+ℹ  timer-server.js   |  93.75 |    88.89 |   97.14 | 197-203 229-232 277 294-295 300-302 325-326 330-331
+ℹ  timer-store.js    | 100.00 |   100.00 |  100.00 |
+ℹ -------------------------------------------------------------------------------------------------------
+ℹ all files          |  95.41 |    91.53 |   98.00 |
+ℹ -------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+ci:local: passed
+0

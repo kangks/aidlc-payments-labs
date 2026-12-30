@@ -1,0 +1,38 @@
+.........FFFF.............
+======================================================================
+FAIL: test_payment_merchant_id_lookup_rejects_another_merchants_id_with_api_key (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_rejects_another_merchants_id_with_api_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/bite/tests/test_merchant_payments.py", line 237, in test_payment_merchant_id_lookup_rejects_another_merchants_id_with_api_key
+    self.assertEqual(response.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_payment_merchant_id_lookup_rejects_another_merchants_id_with_jwt (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_rejects_another_merchants_id_with_jwt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/bite/tests/test_merchant_payments.py", line 257, in test_payment_merchant_id_lookup_rejects_another_merchants_id_with_jwt
+    self.assertEqual(response.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_payment_merchant_id_lookup_rejects_unknown_id_with_api_key (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_rejects_unknown_id_with_api_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/bite/tests/test_merchant_payments.py", line 276, in test_payment_merchant_id_lookup_rejects_unknown_id_with_api_key
+    self.assertEqual(response.status_code, 403)
+AssertionError: 200 != 403
+
+======================================================================
+FAIL: test_payment_merchant_id_lookup_rejects_unknown_id_with_jwt (test_merchant_payments.MerchantPaymentApiTests.test_payment_merchant_id_lookup_rejects_unknown_id_with_jwt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<evidence>/bite/tests/test_merchant_payments.py", line 296, in test_payment_merchant_id_lookup_rejects_unknown_id_with_jwt
+    self.assertEqual(response.status_code, 403)
+AssertionError: 200 != 403
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.779s
+
+FAILED (failures=4)
+Invalid TEST_XSS_SETTING='invalid'; using 15

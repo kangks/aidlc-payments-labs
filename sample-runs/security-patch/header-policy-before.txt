@@ -1,0 +1,128 @@
+✔ compatibility: /health keeps status, media type and body (20.257417ms)
+✔ compatibility: /about keeps status, media type and body (1.639833ms)
+✖ nosniff: 200 /health (1.683584ms)
+✖ no X-Powered-By: 200 /health (1.944667ms)
+✖ nosniff: 200 /about (1.152542ms)
+✖ no X-Powered-By: 200 /about (1.006042ms)
+✔ nosniff: 404 /missing (3.088542ms)
+✖ no X-Powered-By: 404 /missing (0.937792ms)
+✔ nosniff: 500 /__lab-error (1.054333ms)
+✖ no X-Powered-By: 500 /__lab-error (0.965375ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.564791
+
+✖ failing tests:
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:44:3
+✖ nosniff: 200 /health (1.683584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'nosniff'
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:48:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'nosniff',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:50:3
+✖ no X-Powered-By: 200 /health (1.944667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Express' !== null
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:54:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:44:3
+✖ nosniff: 200 /about (1.152542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'nosniff'
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:48:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'nosniff',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:50:3
+✖ no X-Powered-By: 200 /about (1.006042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Express' !== null
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:54:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:50:3
+✖ no X-Powered-By: 404 /missing (0.937792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Express' !== null
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:54:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../workshop-security-patch.XXXXXX-evidence/header-policy.check.cjs:50:3
+✖ no X-Powered-By: 500 /__lab-error (0.965375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'Express' !== null
+  
+      at TestContext.<anonymous> (<evidence>/header-policy.check.cjs:54:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

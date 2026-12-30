@@ -24,16 +24,18 @@ Your job in every lab is to decide: approve, or request changes and say why. You
 
 We suggest this order. Each lab also works by itself.
 
-| Order | Lab | You will | Time | Kiro credits |
-|---:|---|---|---:|---:|
-| 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 245 |
-| 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 750 to 1,050 |
-| 3 | [**Payments Security**](workshop-payments-security-detailed.md) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 248 to 275 |
+| Order | Lab | You will | Time | Kiro credits | Estimated cost |
+|---:|---|---|---:|---:|---:|
+| 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 245 | about $7 to $10 |
+| 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 750 to 1,050 | about $30 to $42 |
+| 3 | [**Payments Security**](workshop-payments-security-detailed.md) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 248 to 275 | about $10 to $11 |
 
 - **Only have time for one?** Do Security Patch. It is the shortest and cheapest, and it covers gates, testing and rollback.
 - **Want to see the most stages?** Do MVP. You can split it over two sittings.
 
 The times are estimates for a person, and installing tools is extra. The credits are what our test runs used, so keep some in reserve for retries.
+
+**Estimated cost** is per engineer, per run, at $0.04 a credit, Kiro's price for extra credits ([pricing page](https://kiro.dev/pricing/), checked 30 December 2026). All three labs come to about $47 to $63. Credits included in your plan cost nothing extra: Pro is $20 a month for 1,000. Team and Enterprise plans pool 500 credits per seat, so the MVP lab uses more than one seat's share. Tax and extra retries are not included. See [sample runs](sample-runs/README.md) for what a finished lab looks like.
 
 > **Check your Kiro plan first.** The labs were tested with the `claude-opus-5.5` model. In December 2026 the free Kiro plan had 50 credits a month and did not include that model, and the Pro plan had 1,000 credits, which the MVP lab alone can use up. See [current Kiro pricing](https://kiro.dev/pricing/), or ask whoever manages Kiro in your organization.
 
@@ -99,7 +101,7 @@ Your wording will differ from the examples, because a model writes the prompts a
 ## Get help
 
 1. Look in the lab's troubleshooting section: [Security Patch](workshop-security-patch-detailed.md#5-when-something-goes-wrong) · [MVP](workshop-mvp-detailed.md#7-when-something-goes-wrong) · [Payments Security](workshop-payments-security-detailed.md#5-when-something-goes-wrong).
-2. Compare your run with [captured output from our runs](workshop-runs/captures/README.md).
+2. Compare your run with the [sample runs](sample-runs/README.md).
 3. Read the [AI-DLC documentation](https://awslabs.github.io/aidlc-workflows/).
 4. Open a [GitHub issue](https://github.com/kangks/aidlc-payments-labs/issues) with the lab, the stage, the exact error and your tool versions. Issues are public, so remove names, home-folder paths, account details and tokens first.
 
@@ -123,7 +125,8 @@ What this does not cover: no human learner has been timed, every run was on macO
 | [`workshop-quick-reference.md`](workshop-quick-reference.md) | Commands, gates and terms on one page |
 | [`workshop-runs/fixtures/`](workshop-runs/fixtures/) | Starting apps and check scripts that the labs use |
 | [`workshop-runs/reference/`](workshop-runs/reference/) | A finished Security Patch, for comparison |
-| [`workshop-runs/captures/`](workshop-runs/captures/README.md) | Output from our test runs |
+| [`sample-runs/`](sample-runs/README.md) | Results from one complete run of each lab, with their cost |
+| [`workshop-runs/captures/`](workshop-runs/captures/README.md) | Gate records and transcripts from earlier test runs |
 | `labs/vuln-bank` | The vulnerable payments app, as a [Git submodule](https://github.com/kangks/vuln-bank) |
 | [`docs/history/`](docs/history/README.md) | Records of earlier versions. Not needed for the labs. |
 

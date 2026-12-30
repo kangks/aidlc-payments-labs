@@ -1,5 +1,7 @@
 # Evidence from the live lab runs
 
+To compare your own results, start with the [sample runs](../../sample-runs/README.md). They are newer.
+
 These files show what happened when each lab was run in Kiro from kickoff to `Status: Completed`. Use them to compare with your own run. Your wording, file names and test counts will differ, because a model writes them.
 
 In every run an automated operator or AI agent typed the learner's replies. No human learner has been timed. Local paths, user names and session IDs were removed.

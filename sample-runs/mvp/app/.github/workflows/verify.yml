@@ -1,0 +1,25 @@
+# Runs the same check as `npm run ci:local`: `npm run verify` on a clean
+# checkout. Unproven until the project is pushed; no caching, no secrets.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run npm run verify
+        run: npm run verify

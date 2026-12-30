@@ -1,0 +1,15 @@
+{
+  "name": "task-timer",
+  "version": "1.0.0",
+  "description": "A one-user task timer that runs on 127.0.0.1 and keeps its sessions in SQLite.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/timer-server.js",
+    "verify": "node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-lines=80 test/*.test.js",
+    "ci:local": "node scripts/ci-local.js"
+  }
+}

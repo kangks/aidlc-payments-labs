@@ -1,0 +1,75 @@
+diff --git a/server.cjs b/server.cjs
+index 711ec5a..dfec38e 100644
+--- a/server.cjs
++++ b/server.cjs
+@@ -1,6 +1,8 @@
+ const express = require('express');
+ 
+ const app = express();
++app.disable('x-powered-by');
++app.use((_req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
+ app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+ app.get('/about', (_req, res) => res.type('html').send('<h1>Workshop status lab</h1>'));
+ 
+diff --git a/server.test.cjs b/server.test.cjs
+index 098ec3f..25accc9 100644
+--- a/server.test.cjs
++++ b/server.test.cjs
+@@ -6,6 +6,11 @@ const app = require('./server.cjs');
+ let server;
+ let base;
+ before(async () => {
++  // Test-only routes: they exist only in this file, never in server.cjs.
++  app.get('/__test/ok', (_req, res) => res.type('text').send('ok'));
++  app.get('/__test/fail', () => {
++    throw new Error('test-only failure');
++  });
+   server = app.listen(0, '127.0.0.1');
+   await once(server, 'listening');
+   base = `http://127.0.0.1:${server.address().port}`;
+@@ -26,3 +31,45 @@ test('about preserves status and HTML', async () => {
+   assert.match(response.headers.get('content-type'), /^text\/html/);
+   assert.equal(await response.text(), '<h1>Workshop status lab</h1>');
+ });
++
++function assertHardened(response) {
++  assert.equal(response.headers.get('x-powered-by'), null);
++  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
++}
++
++test('health is hardened and preserved', async () => {
++  const response = await fetch(`${base}/health`);
++  assert.equal(response.status, 200);
++  assert.equal(response.headers.get('content-type'), 'application/json; charset=utf-8');
++  assert.deepEqual(await response.json(), { status: 'ok' });
++  assertHardened(response);
++});
++
++test('about is hardened and preserved', async () => {
++  const response = await fetch(`${base}/about`);
++  assert.equal(response.status, 200);
++  assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8');
++  assert.equal(await response.text(), '<h1>Workshop status lab</h1>');
++  assertHardened(response);
++});
++
++test('unknown path 404 is hardened', async () => {
++  const response = await fetch(`${base}/missing`);
++  assert.equal(response.status, 404);
++  await response.arrayBuffer();
++  assertHardened(response);
++});
++
++test('test-added route is hardened', async () => {
++  const response = await fetch(`${base}/__test/ok`);
++  assert.equal(response.status, 200);
++  await response.arrayBuffer();
++  assertHardened(response);
++});
++
++test('error 500 is hardened', async () => {
++  const response = await fetch(`${base}/__test/fail`);
++  assert.equal(response.status, 500);
++  await response.arrayBuffer();
++  assertHardened(response);
++});

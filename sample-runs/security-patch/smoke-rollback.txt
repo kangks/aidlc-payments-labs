@@ -1,0 +1,47 @@
+checkout: <evidence>/rollback-baseline
+commit:   5441f0770970f3446ebd7328a7ae98e1adf55cc3
+server.cjs matches that commit
+--- GET /health on port 3101
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Wed, 30 Dec 2026 04:20:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}
+--- GET /about on port 3101
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 28
+ETag: W/"1c-n/Y5KBvWqq48AqbqWekdnkE5qxM"
+Date: Wed, 30 Dec 2026 04:20:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<h1>Workshop status lab</h1>
+--- GET /missing on port 3101
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 146
+Date: Wed, 30 Dec 2026 04:20:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /missing</pre>
+</body>
+</html>
+PASS: baseline contract on port 3101

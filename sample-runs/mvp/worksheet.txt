@@ -1,0 +1,27 @@
+Stage and gate: 2.2 Practices Discovery, stage approval
+Who decided, and who reviewed: Engineer (acceptance-run agent) decided; QA role read by the same agent
+Requirement and acceptance check: Tests and ci:local must be allowed to run (temp clone, temp databases)
+Decision and reason: Request Changes, then Approve. Rule "ALWAYS use only this folder and loopback" conflicted with the clean clone and temporary databases
+Evidence (command, result, revision, file): discovered-rules.md after revision allows the system temporary directory for exactly two uses, each removed afterwards
+Still open or unverified: none; approved on second review
+
+Stage and gate: 3.5 Code Generation, checkpoint
+Who decided, and who reviewed: Engineer and QA role, same agent
+Requirement and acceptance check: saved history and a running session both survive a restart; page behaviour (manual checks 1-8)
+Decision and reason: Approve. npm run verify passed and all eight browser checks passed
+Evidence (command, result, revision, file): npm run verify 30/30, 95.41% lines over src/ (both src files listed), commit 8ddefdd. Chrome [version not verified]: same start time 13:33:14 after reload and restart; two rows, newest first, same after restart; no sideways scroll at 360 px
+Still open or unverified: R-01..R-06 accepted as known limits (R-01: ci:local can leave a temp clone if interrupted during clone)
+
+Stage and gate: 3.7 CI Pipeline, last approval
+Who decided, and who reviewed: Engineer and QA role, same agent
+Requirement and acceptance check: tests run in CI before a release
+Decision and reason: Approve. Clean clone of the commit passes; no remote
+Evidence (command, result, revision, file): npm run ci:local on 8ddefdd, "ci:local: passed", exit 0. /aidlc --status: Completed, 18/18, skipped Contract Design
+Still open or unverified: hosted workflow never run; Node 24 and Linux not run; screen reader and wrong-clock checks not done; R-01..R-06
+
+Self-check
+1. The verification prompt in 2.9. It approves no code.
+2. Building what the plan describes; whether it works is decided at the checkpoint.
+3. That every file in src/ is listed.
+4. ci:local tests a clean clone of the commit.
+5. That the hosted workflow works, or anything about the page not checked by hand.

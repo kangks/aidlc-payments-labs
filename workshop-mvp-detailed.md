@@ -31,6 +31,8 @@ The last column comes from an automated run that answered each prompt within sec
 
 **Budget 750 to 1,050 Kiro credits, plus a reserve for retries.** The four runs used 842, 1,049, 840 and 748.5 credits and about 60 replies each on `claude-opus-5.5`, which has a 2.00x credit rate. Check your allowance first. Another model may cost less, but this lab was only tested end to end on that one.
 
+**Estimated cost: about $30 to $42** at $0.04 per extra credit ([Kiro pricing](https://kiro.dev/pricing/), checked 30 December 2026). Credits included in your plan cost nothing extra: Pro is $20 a month for 1,000, and Team and Enterprise plans pool 500 per seat. Tax and extra retries are not included. Compare your results with the [sample run](sample-runs/mvp/README.md).
+
 ## 2. Preflight: stop or go
 
 You need Node.js 24 or later, npm, Git 2.28 or later, Kiro CLI 3.5.0 or later, AI-DLC 2.11.4 or later, a signed-in Kiro account with access to the model, and a browser. You should be comfortable with a terminal, basic Git and HTTP. The commands are for macOS or Linux; on Windows use WSL (not tested).

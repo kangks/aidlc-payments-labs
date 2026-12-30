@@ -1,0 +1,18 @@
+✔ compatibility: /health keeps status, media type and body (20.820666ms)
+✔ compatibility: /about keeps status, media type and body (1.714333ms)
+✔ nosniff: 200 /health (1.449ms)
+✔ no X-Powered-By: 200 /health (1.120625ms)
+✔ nosniff: 200 /about (0.980625ms)
+✔ no X-Powered-By: 200 /about (2.593042ms)
+✔ nosniff: 404 /missing (1.426666ms)
+✔ no X-Powered-By: 404 /missing (0.787916ms)
+✔ nosniff: 500 /__lab-error (0.94025ms)
+✔ no X-Powered-By: 500 /__lab-error (0.950916ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.575042

@@ -27,7 +27,7 @@ You can finish this lab alone using only this page. All data is synthetic, and y
 | Reserve for recovery | 10 min |
 | **Total** | **180 min** |
 
-Installing tools or getting account access is not included. Our runs used about 248 to 275 Kiro credits, so check your allowance first.
+Installing tools or getting account access is not included. Our runs used about 248 to 275 Kiro credits, so check your allowance first. Estimated cost: about $10 to $11 at $0.04 per extra credit ([Kiro pricing](https://kiro.dev/pricing/), checked 30 December 2026); credits included in your plan cost nothing extra. When you have finished, compare with the [sample run](sample-runs/payments-security/README.md). It shows the fix.
 
 **Terms.** *Merchant*: a shop that takes payments through the API. *API key* and *token*: the two ways a merchant logs in. *NFR*: non-functional requirement, such as a security rule. *Gate*: a point where Kiro stops for your approval. *Baseline*: the app before your change. *Candidate*: the app after it.
 

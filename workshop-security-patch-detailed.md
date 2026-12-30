@@ -23,7 +23,7 @@ You can finish this lab alone using only this page. Everything runs on `127.0.0.
 | Reserve for recovery | 20 min |
 | **Total** | **180 min** |
 
-Installing tools or getting account access is not included. Our runs used about 185 to 245 Kiro credits each. Each extra round of changes adds to that, so check your allowance first and keep some in reserve.
+Installing tools or getting account access is not included. Our runs used about 185 to 245 Kiro credits each. Each extra round of changes adds to that, so check your allowance first and keep some in reserve. Estimated cost: about $7 to $10 at $0.04 per extra credit ([Kiro pricing](https://kiro.dev/pricing/), checked 30 December 2026); credits included in your plan cost nothing extra. Compare your results with the [sample run](sample-runs/security-patch/README.md).
 
 **Terms.** *NFR*: non-functional requirement, such as a security or compatibility rule. *CD*: continuous deployment, the automation that ships a build. *Gate*: a point where Kiro stops for your approval. *Baseline*: the app before your change. *Candidate*: the app after it.
 

@@ -1,0 +1,15 @@
+test_deny_1_a_reads_b (__main__.Ownership.test_deny_1_a_reads_b) ... ok
+test_deny_2_b_reads_a (__main__.Ownership.test_deny_2_b_reads_a) ... ok
+test_deny_3_a_reads_b_with_jwt (__main__.Ownership.test_deny_3_a_reads_b_with_jwt) ... ok
+test_deny_4_unknown_id_looks_the_same (__main__.Ownership.test_deny_4_unknown_id_looks_the_same) ... ok
+test_keep_1_a_reads_own (__main__.Ownership.test_keep_1_a_reads_own) ... ok
+test_keep_2_b_reads_own (__main__.Ownership.test_keep_2_b_reads_own) ... ok
+test_keep_3_a_reads_own_with_jwt (__main__.Ownership.test_keep_3_a_reads_own_with_jwt) ... ok
+test_keep_4_no_credentials (__main__.Ownership.test_keep_4_no_credentials) ... ok
+test_keep_5_plain_list_is_own_only (__main__.Ownership.test_keep_5_plain_list_is_own_only) ... ok
+test_keep_6_other_payment_by_id (__main__.Ownership.test_keep_6_other_payment_by_id) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
