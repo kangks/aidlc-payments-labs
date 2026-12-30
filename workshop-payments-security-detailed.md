@@ -12,7 +12,7 @@ You will prove that report against a small banking and payments API, fix it with
 
 You can finish this lab alone using only this page. All data is synthetic, and you need no cloud account. Docker is optional: every block marked **Live** has a Python check that proves the same rule without it.
 
-**Allow 3 hours.** The Kiro part took 48 to 63 minutes from kickoff to finish in our test runs, but the tester answered every prompt within a minute or so. The rest is your reading, review and rework time. No first-time participant has been timed yet, so the table is an estimate.
+**Allow 3 hours.** The Kiro part took 48 to 68 minutes from kickoff to finish in our test runs, but the tester answered most prompts within a few minutes. The rest is your reading, review and rework time. No first-time participant has been timed yet, so the table is an estimate.
 
 | Part | Time |
 |---|---:|
@@ -27,7 +27,7 @@ You can finish this lab alone using only this page. All data is synthetic, and y
 | Reserve for recovery | 10 min |
 | **Total** | **180 min** |
 
-Installing tools or getting account access is not included. Our runs used about 266 to 275 Kiro credits, so check your allowance first.
+Installing tools or getting account access is not included. Our runs used about 248 to 275 Kiro credits, so check your allowance first.
 
 **Terms.** *Merchant*: a shop that takes payments through the API. *API key* and *token*: the two ways a merchant logs in. *NFR*: non-functional requirement, such as a security rule. *Gate*: a point where Kiro stops for your approval. *Baseline*: the app before your change. *Candidate*: the app after it.
 
@@ -279,6 +279,7 @@ Questions vary from run to run. These came up in our runs:
 |---|---|---|
 | Should the tests also use token login? | Yes, in each of the three tests. | The baseline leaked through both. |
 | Should the two deployment stages be skipped or kept? | Keep them, and only record that there is no deployment target. | You skip them yourself in Phase 4. |
+| Should IDs that are not whole numbers, such as abc or -1, also return 403? | No, keep the current 404. | They never reach this code and return no payment data. The 403 rule covers every whole-number ID that is not yours. |
 | What should the inverted test be called? | `test_payment_merchant_id_lookup_forbids_another_merchants_payments` | The rename stays easy to trace. |
 
 | | |
@@ -354,6 +355,8 @@ You approve the **plan** before code is written, because changing a plan is chea
 | **Block if** | Any QA check fails. Kiro often plans the fix first. Reply `Request Changes: write the tests first and run them on the unpatched app before editing merchant_payments.py.` Reopen the plan and check it again. |
 | **Reply** | `Approve Plan`, once every check passes |
 
+The plan may end with a "Testing Contract" block that still says test-after. That block holds AI-DLC's default settings. Judge the numbered steps instead: the new tests must be written and run before the step that edits merchant_payments.py.
+
 **Then, the result.** Before you answer, open a second terminal, run your saved `lab.env` line, and check the work yourself.
 
 **Check 1: what changed?** `.gitignore` is left out because Checkpoint 5 changed it.
@@ -382,7 +385,7 @@ echo "OWNERSHIP CHECKS OK" || echo "OWNERSHIP CHECKS FAILED: request changes"
 grep -E '^(FAIL:|Ran|FAILED|OK)' "$EVID/ownership-after.txt"
 ```
 
-Expect `OK` from the suite with more than 21 tests and nothing skipped (our runs had 23 and 24), then `OWNERSHIP CHECKS OK` and `Ran 10 tests`.
+Expect `OK` from the suite with more than 21 tests and nothing skipped (our runs had 23 to 26), then `OWNERSHIP CHECKS OK` and `Ran 10 tests`.
 
 **Check 3: do the new tests catch the old bug?** The old suite was green while the app leaked. This block runs the *new* tests against the *old* code, in a temporary copy. They must fail.
 
@@ -398,7 +401,7 @@ fi
 git -C "$LAB" worktree remove --force "$EVID/bite"
 ```
 
-Expect `REGRESSION TEST OK`. In our run the two refusal tests failed, once per login method.
+Expect `REGRESSION TEST OK`. In our runs two to four refusal tests failed. The number depends on how many tests Kiro wrote.
 
 **Check 4 (Live): does the running app refuse?**
 
@@ -588,7 +591,7 @@ Your evidence is in `$EVID`. Kiro's records are in `$LAB/aidlc/spaces/default/in
 
 ## Execution evidence
 
-The expected outputs on this page come from a live Kiro run that reached `Status: Completed`. An AI test operator typed the learner's replies. A second full run followed this page from start to finish and also reached `Status: Completed`. It confirmed the 2.1 and 3.2 replies word for word, and a shortened form of the 2.3 summary reply. The tests-first reply at gate 3.5 was added afterwards. The same sentence worked in the Security Patch lab, but it has not been typed in this one. No human learner has been timed, and first-time Kiro permission prompts were not tested.
+The expected outputs on this page come from a live Kiro run that reached `Status: Completed`. An AI test operator typed the learner's replies. Later full runs followed this page from start to finish and also reached `Status: Completed`. The latest, on 30 December 2026, used the published version of this page: 26 of 26 project tests passed, and the ownership checks went from 4 failures to 10 of 10. The tests-first reply at gate 3.5 was typed as written, and Kiro ran the new tests on the unpatched code, where 4 of 14 failed, before it made the fix. A second AI agent checked the records and reran the tests and the live checks. Small text fixes were made afterwards. No command or reply changed. No human learner has been timed, and first-time Kiro permission prompts were not tested.
 
 - [Gate record, replies and final status](workshop-runs/captures/vuln-bank-live-run.md)
 - [Before, after and rollback checks](workshop-runs/captures/vuln-bank-live-checks.txt)

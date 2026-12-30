@@ -4,7 +4,7 @@
 
 You build **Task Timer**, a small browser app that starts one timer, stops it and keeps the history in SQLite. You do it by steering AI-DLC through its MVP profile in Kiro, from an empty folder to a tested, committed app. Everything runs on your machine. There is no cloud account, no remote repository and no deployment.
 
-You can finish this alone. Every reply you need to type is written out below. The workflow was run live from start to `Status: Completed` three times, always with an automated operator or AI agent in the learner's seat: [section 11](#11-what-was-tested) has the details. First run: [transcript](workshop-runs/captures/mvp-self-service-kiro.md) · [final state and test output](workshop-runs/captures/mvp-self-service-final.txt)
+You can finish this alone. Every reply you need to type is written out below. The workflow was run live from start to `Status: Completed` four times, always with an automated operator or AI agent in the learner's seat: [section 11](#11-what-was-tested) has the details. First run: [transcript](workshop-runs/captures/mvp-self-service-kiro.md) · [final state and test output](workshop-runs/captures/mvp-self-service-final.txt)
 
 **You are done when** all four of these are true:
 
@@ -27,9 +27,9 @@ Plan **about 5 hours**, and allow 4 to 6. Split it over two sittings if you like
 | Reserve for a retry or a second review | 15 min | not timed |
 | **Total** | **5 h** | |
 
-The last column comes from an automated run that answered each prompt within seconds. Two later runs, by AI agents that followed this manual as learners, took 2 h 37 min and 2 h 23 min from preflight to finish. The plan column adds human reading and thinking time. It is an estimate and has not been timed with first-time participants. Installing tools or getting accounts approved is extra.
+The last column comes from an automated run that answered each prompt within seconds. Three later runs, by AI agents that followed this manual as learners, took between 2 h 16 min and 2 h 37 min from preflight to finish. The plan column adds human reading and thinking time. It is an estimate and has not been timed with first-time participants. Installing tools or getting accounts approved is extra.
 
-**Budget 850 to 1,050 Kiro credits, plus a reserve for retries.** The three runs used 842, 1,049 and 840 credits and about 60 replies each on `claude-opus-5.5`, which has a 2.00x credit rate. Check your allowance first. Another model may cost less, but this lab was only tested end to end on that one.
+**Budget 750 to 1,050 Kiro credits, plus a reserve for retries.** The four runs used 842, 1,049, 840 and 748.5 credits and about 60 replies each on `claude-opus-5.5`, which has a 2.00x credit rate. Check your allowance first. Another model may cost less, but this lab was only tested end to end on that one.
 
 ## 2. Preflight: stop or go
 
@@ -66,7 +66,7 @@ GO
 | Model not listed | Run `kiro-cli chat --v3 --list-models --format plain`, choose a listed Opus or Sonnet model, and rerun the preflight with `LAB_MODEL=<name>` in front. Use the same name in section 4. | Your Kiro administrator |
 | Port in use | Stop that program, or use `PORT=<number> npm start` later. | You |
 
-Kiro CLI can update itself. All three live runs used 3.14.0. Write down the versions the preflight prints so you can report them if you get stuck.
+Kiro CLI can update itself. All four live runs used 3.14.0. Write down the versions the preflight prints so you can report them if you get stuck.
 
 ## 3. How to drive Kiro
 
@@ -79,8 +79,9 @@ Kiro stops and waits for you. Read the last few lines to see which prompt it is,
 | A list of questions, ending "say done" | Facts and choices | The reply for that stage in sections 4 to 6, ending in `Done.` |
 | `Confirm - Does this all look correct before I generate the artifact?` | Is the summary of your answers right? | `Looks correct`, or `Request changes` and what is wrong |
 | A list of assumptions to accept (1.1) | Are these guesses right? | Read them, then `Accept assumptions`, or say which one is wrong |
+| `How would you like to answer the questions?` | Which answer style do you want? | The 1.1 reply, which starts with `Chat` |
 | `Approval - <stage> complete` | Is the finished document good enough to build on? | One of the gate replies below |
-| `Shall I generate the Unit documents from this plan?` (2.7) | May Kiro write down how the work is split? This approves no code. | `Approve Plan` |
+| `Do you approve this decomposition plan?` or `Shall I generate the Unit documents from this plan?` (2.7) | May Kiro write down how the work is split? This approves no code. | `Approve Plan` |
 | `Contract Design - This stage doesn't apply ...` (2.8) | Skip a stage that one Unit does not need? | `Skip Contract Design` |
 | `Use this command to verify each completed Unit?` (2.9) | May AI-DLC run this exact command at the checkpoint? | `Approve`, if it is `npm run verify` |
 | `Approve the code plan for task-timer?` (3.5) | May Kiro build this? | See [section 6.3](#63-decision-1-approve-the-code-plan-35) |
@@ -90,7 +91,7 @@ Kiro stops and waits for you. Read the last few lines to see which prompt it is,
 
 ### Tool approvals
 
-These are about your computer, not the workflow. **Expect about 4 to 30.** The first run had 4, all for review agents reading lab files. The later runs had about 30 each, mostly file writes during the 3.5 build, so stay near the terminal then. When a background agent is waiting, Kiro shows this menu:
+These are about your computer, not the workflow. **Expect about 4 to 30.** The first run had 4, all for review agents reading lab files. The later runs had 17 to about 30, mostly file writes during the 3.5 build, so stay near the terminal then. When a background agent is waiting, Kiro shows this menu:
 
 | Key | What it does | Use it? |
 |---|---|---|
@@ -120,9 +121,12 @@ Most gates come with review findings numbered R-01, R-02 and so on. Findings wit
 | Situation | Reply |
 |---|---|
 | No findings | `Approve` |
+| Only findings with a Suggested change | `Approve` |
 | Findings you want fixed | `Approve, and fix every finding that has a Required action. Accept the rest.` |
 | One specific fix | `Approve, and fix R-01.` |
 | The document is wrong, or you cannot test what it says | `Request Changes:` and one measurable correction. Kiro revises it and opens the gate again. |
+
+If a finding asks you to choose between two fixes, name your choice, or let the standard reply stand and Kiro picks one and records it.
 
 ### Who does what
 
@@ -158,7 +162,7 @@ echo "SETUP STOPPED: fix the last error above, then run this block again"
 
 **Go** only if the last line starts with `SETUP OK`. Save that path: you need it to come back. The Git name and email apply to this folder only.
 
-`aidlc doctor` should end with `0 problems`. Warnings are normal here. Expect "hooks have not run in this project yet" and "uncommitted change(s) under aidlc/". Ignore its advice to push, because this lab has no remote.
+`aidlc doctor` should end with `0 problems`. Warnings are normal here. Expect "hooks have not run in this project yet" and "uncommitted change(s) under aidlc/". You may also see warnings about PATH, the plugin folder or the update check. `0 problems` is what matters. Ignore its advice to push, because this lab has no remote.
 
 The operating system may clear temporary folders after a restart. If you plan to stop overnight, replace `${TMPDIR:-/tmp}` with a folder you own, outside any other Git repository.
 
@@ -168,7 +172,7 @@ The operating system may clear temporary folders after a restart. If you plan to
 kiro-cli chat --v3 --model claude-opus-5.5
 ```
 
-Kiro asks `Trust this workspace?`. Check that the path is your new lab folder and choose **Trust, continue**. The live runs used `--trust-workspace` instead, which trusts the folder for that launch only.
+Kiro asks `Trust this workspace?`. Check that the path is your new lab folder and choose **Trust, continue**. The latest run used this menu. Earlier runs used `--trust-workspace` instead, which trusts the folder for that launch only.
 
 Type this first. If the menu swallows the first Enter, press Enter again.
 
@@ -253,6 +257,8 @@ Check that the revised rule names both uses, then `Approve`. If your draft alrea
 Port 3000 with a PORT override. Database data/task-timer.db, ignored by git, with a TASK_TIMER_DB override. Each reply includes the server's current time. Store milliseconds, show whole seconds. Load all history, no paging. On a startup failure exit non-zero with a one-line message naming the port or file and the reason. Take the simplest option that adds no scope, and list it as an assumption. Done.
 ```
 
+If the 2.3 summary says there is no Origin check, leave it. Your 3.2 reply adds one.
+
 **2.4 User Stories.**
 
 ```text
@@ -279,13 +285,13 @@ Take the first option in each question unless it adds scope. Keep the design pla
 Take the first option in each question unless it adds scope. Two src modules: a timer store that owns SQLite and the timer rules, and an HTTP server that uses it. Use integer ids and store times as integer milliseconds. List anything you had to choose as an assumption. Done.
 ```
 
-**2.7 Units Generation.** After `Looks correct`, Kiro asks `Shall I generate the Unit documents from this plan?` Reply `Approve Plan`. This is the plan for splitting the work, not the code plan.
+**2.7 Units Generation.** The order of prompts varies. If Kiro asks questions, send the reply below. When it asks you to approve the decomposition plan (`Do you approve this decomposition plan?` or `Shall I generate the Unit documents from this plan?`), reply `Approve Plan`. When it shows a summary, reply `Looks correct`. You may not need the reply below at all. This is the plan for splitting the work, not the code plan.
 
 ```text
 One Unit named task-timer that holds everything: storage, server, page, tests, scripts and the CI file. Nothing depends on another Unit. Take the first option in each remaining question unless it adds scope. Done.
 ```
 
-**2.8 Contract Design.** Kiro recommends skipping it, because one Unit has no boundary with another. Reply `Skip Contract Design`. The HTTP endpoints are written down in 3.1 instead.
+**2.8 Contract Design.** Kiro recommends skipping it, because one Unit has no boundary with another. Reply `Skip Contract Design`. Kiro may skip this by itself and tell you; then there is nothing to reply. The HTTP endpoints are written down in 3.1 instead.
 
 **2.9 Delivery Planning.**
 
@@ -366,12 +372,14 @@ If Kiro points out that an earlier requirement also named macOS, reply `Ubuntu o
 Nothing is built yet. Kiro asks `Approve the code plan for task-timer?` and gives the plan's path. Open it and tick these off:
 
 - [ ] `package.json` has `start`, `verify` and `ci:local`, and no dependencies
-- [ ] `verify` includes `--test-coverage-include="src/**"` and `--test-coverage-lines=80`
+- [ ] `verify` measures coverage over `src/` only and fails below 80% of lines. The plan may say this in words; you check the exact flags in 6.4.
 - [ ] One test loads every module in `src/`
 - [ ] Tests create databases in the system temporary directory and delete them
 - [ ] Tests cover rejected Start and Stop, two simultaneous Starts, ordering, and a restart on the same file
 - [ ] The server listens on 127.0.0.1 only
 - [ ] Any table or column that no requirement asked for is listed as an assumption
+
+The plan may include a step that commits to `main` and runs `npm run ci:local`. That is fine: nothing is pushed, and a commit is not your approval. You still decide at the checkpoint.
 
 All ticked: reply `Approve Plan`. Something missing: reply `Request Changes:` and name it, for example `Request Changes: add a test that imports every module in src/ so untested files count against the 80% floor.`
 
@@ -389,7 +397,7 @@ In a second terminal:
 cd "<the path printed after SETUP OK>" && npm pkg get scripts && npm run verify
 ```
 
-If `cd` fails or `verify` is not in the list, you are in the wrong folder or the plan was not followed. The first run ended like this. Your file names, test count and percentages will differ.
+If `cd` fails or `verify` is not in the list, you are in the wrong folder or the plan was not followed. In the printed scripts, `verify` must contain `--test-coverage-include` pointing at `src/` and `--test-coverage-lines=80`. The first run ended like this. Your file names, test count and percentages will differ.
 
 ```text
 ℹ tests 37
@@ -408,7 +416,7 @@ Now start the app. This starts the server only if the tests pass:
 npm run verify && npm start
 ```
 
-Open `http://127.0.0.1:3000` and work through this list:
+Open `http://127.0.0.1:3000` and work through this list. Use `127.0.0.1`, not `localhost`: your app may refuse Start and Stop from a `localhost` page.
 
 | # | Do this | You should see |
 |---|---|---|
@@ -422,6 +430,8 @@ Open `http://127.0.0.1:3000` and work through this list:
 | 8 | Narrow the window to 360 px, or to the width in your acceptance criteria if that is smaller | No sideways scrolling |
 
 These checks matter because no automated test runs the page. `npm run verify` can pass while a button does nothing.
+
+This checkpoint has two answers: approve or request changes. A finding that only asks for the hand checks is settled by doing them. For any other finding with a **Required action**, decide: if it breaks something in the table above or one of the four results at the top of this page, send `Request Changes:` and name it. Otherwise you may accept it as a known limit, and it stays in the record. In one run, an accepted finding was a real defect: stopping `ci:local` during its clone left a temporary folder behind.
 
 **All good?** Approve with your evidence, and settle every open finding by number. Findings you do not mention can come back and block CI Pipeline.
 
@@ -437,7 +447,7 @@ Use your own numbers and finding IDs. In the first run the last sentence was mis
 Request Changes: after a restart the history is empty. Expected the same rows in the same order. Fix it, add a test that restarts on the same database file, and run npm run verify again.
 ```
 
-Kiro fixes it, verifies again and asks again. Repeat your own check, because an earlier pass does not count for changed code. If the same check fails three times, use the [escalation step](#7-when-something-goes-wrong). All three runs passed first time, so this failure path is based on AI-DLC's documented behavior and has not been exercised here.
+Kiro fixes it, verifies again and asks again. Repeat your own check, because an earlier pass does not count for changed code. If the same check fails three times, use the [escalation step](#7-when-something-goes-wrong). All four runs passed first time, so this failure path is based on AI-DLC's documented behavior and has not been exercised here.
 
 Two more prompts may appear, at the checkpoint or after it. If Kiro suggests a new chat because it summarized the old one, you can carry on or resume in a new chat; both are safe. When it asks how to continue, reply `Review each checkpoint`.
 
@@ -445,24 +455,24 @@ Two more prompts may appear, at the checkpoint or after it. If Kiro suggests a n
 
 Kiro reruns the tests and fills in a target table. It marks browser checks **Unverified**, because only you can run them. That is correct.
 
-Commit first. CI checks committed code, so this order is required. In the second terminal, press `Ctrl+C` if the server is running, then:
+Make sure everything is committed. CI checks committed code. Kiro may already have committed the app in 3.5, so this block commits only what is left. In the second terminal, press `Ctrl+C` if the server is running, then:
 
 ```bash
 git add -A -- ':!aidlc' ':!.kiro' &&
-git status --short &&
-git commit -m 'Add Task Timer' &&
+{ git diff --cached --quiet || git commit -m 'Add Task Timer'; } &&
+git ls-files &&
 npm run ci:local
 echo $?
 ```
 
-Read the staged list: it should hold your app, tests, scripts, `.github/`, `.gitignore` and `AGENTS.md`, and nothing under `data/`. **Success is `0` on the last line**, which `echo $?` prints. Any other number means a step failed: read the lines above it. The closing message from `ci:local` is generated, so its wording varies between runs and may be missing.
+Read the list of committed files: it should hold your app, tests, scripts, `.github/`, `.gitignore` and `AGENTS.md`, and nothing under `data/`. **Success is `0` on the last line**, which `echo $?` prints. Any other number means a step failed: read the lines above it. The closing message from `ci:local` is generated, so its wording varies between runs and may be missing.
 
 If project files are uncommitted, `ci:local` should list them, refuse to run and exit with a non-zero number. That refusal is intended, and its wording varies too.
 
 Then answer the gate. List **only** what you really checked:
 
 ```text
-Approve, and record my hand checks in test-results.md. I checked the page in <browser and version> on <operating system> and these passed: <your list from the table>. I did not test with a screen reader or with a wrong browser clock, so leave those unverified. I have committed the project files.
+Approve, and record my hand checks in test-results.md. I checked the page in <browser and version> on <operating system> and these passed: <your list from the table>. I did not test with a screen reader or with a wrong browser clock, so leave those unverified. The project files are committed.
 ```
 
 ### 6.6 CI Pipeline with no remote (3.7)
@@ -481,7 +491,7 @@ Then `Looks correct`. If Kiro lists open findings, reply `Accept both as known l
 | The gate is `npm run verify` plus `npm run ci:local` | `construction/ci-pipeline/quality-gates.md` |
 | The unrun hosted workflow and the accepted findings are listed as limits | `verification/phase-check-construction.md` |
 
-Kiro says `This is the last stage, so approving it completes the workflow.` Reply `Approve`.
+Kiro says `This is the last stage, so approving it completes the workflow.` It may instead show `Approve - Complete workflow`. Reply `Approve`.
 
 ### 6.7 Phase 4 and the finish
 
@@ -620,19 +630,21 @@ For real work, use synthetic data and your team's rules in Practices Discovery. 
 | First run, kickoff to `Completed` | An automated operator typed the replies. 842 credits, 18/18 stages, 37/37 tests, 93.61% line coverage. |
 | Second run, following an earlier version of this manual as a learner | An AI agent, not a person. 2 h 37 min, 1,049 credits, 18/18 stages, 44/44 tests, 93.06% line coverage. |
 | Third run, following this manual as a learner before the last text fixes | An AI agent, not a person, with `--trust-workspace`. 2 h 23 min, 840 credits, 18/18 stages, 41/41 tests, 98.40% line coverage, 30 tool approvals (one denied). A second agent rechecked the result. |
-| Environment for all three | macOS, Kiro CLI 3.14.0, `claude-opus-5.5`, AI-DLC 2.11.4, Node.js 26.13.1 |
-| Browser checks 1 to 8 | Passed in headless Chrome 159 in all three runs. The second run's app had no Retry button, so check 5 used a reload. The third used Retry. |
+| Fourth run, following the published page | An AI agent, not a person. 2 h 16 min, 748.5 credits, 18/18 stages, 30/30 tests, 95.41% line coverage, 17 tool approvals. A second agent rechecked the result. The 6.5 commit block failed because Kiro had already committed; it was corrected and tested on copies of that lab. |
+| Environment for all four | macOS, Kiro CLI 3.14.0, `claude-opus-5.5`, AI-DLC 2.11.4, Node.js 26.13.1 |
+| Browser checks 1 to 8 | Passed in all four runs. The first three used headless Chrome 159. The second run's app had no Retry button, so check 5 used a reload. The third and fourth used Retry. |
 | Fallback sentence | Used in the second run: added to the replies at 2.3 and 3.2, and sent as a separate follow-up at 3.4. Adding it to the 3.4 reply is new. |
 | Generic 3.3 reply | Used in the second run |
 | Accepting findings by number at the checkpoint | Used in the second run, for R-01 to R-05 |
 | Replies changed after the first two runs (1.1, 1.6, 2.2, 3.4) and the 2.4 Request Changes | Used in the third run |
+| Changed after the fourth run: the 6.5 commit block, the 6.5 gate reply (`The project files are committed.`) and explanatory text | The block was tested outside Kiro on copies of the fourth lab. **The new 6.5 reply has not been typed in Kiro.** |
 | The checkpoint Request Changes example | Not tested |
 | Preflight | `GO`, missing tools, unavailable model and busy port. The "not signed in" line was not triggered. |
 | Setup block | Success, and a failing `aidlc` |
-| Resume in a new chat | Tested in the first run, after the checkpoint |
+| Resume in a new chat | Tested after the checkpoint (first run) and at the end of Phase 2 (fourth run) |
 | A denied tool request | Once, in the third run; the build continued |
 | A failed checkpoint, rate limits, recovering from a mistaken denial, first-time sign-in | Not tested |
-| The `Trust this workspace?` menu | Not tested |
+| The `Trust this workspace?` menu | Worked in the fourth run |
 | Node.js 24, Linux, the hosted GitHub Actions workflow | Not tested |
 | Timing with a human first-time participant | Not done |
 

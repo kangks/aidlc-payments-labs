@@ -26,9 +26,9 @@ We suggest this order. Each lab also works by itself.
 
 | Order | Lab | You will | Time | Kiro credits |
 |---:|---|---|---:|---:|
-| 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 216 |
-| 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 850 to 1,050 |
-| 3 | [**Payments Security**](workshop-payments-security-detailed.md) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 266 to 275 |
+| 1 | [**Security Patch**](workshop-security-patch-detailed.md) | Fix the security headers of a small Express app without breaking it, then rehearse a rollback | about 3 h | 185 to 245 |
+| 2 | [**MVP**](workshop-mvp-detailed.md) | Build a small timer app from an empty folder, with tests, a database and a local CI check | about 5 h | 750 to 1,050 |
+| 3 | [**Payments Security**](workshop-payments-security-detailed.md) | Stop one merchant reading another merchant's payments in a vulnerable API | about 3 h | 248 to 275 |
 
 - **Only have time for one?** Do Security Patch. It is the shortest and cheapest, and it covers gates, testing and rollback.
 - **Want to see the most stages?** Do MVP. You can split it over two sittings.
@@ -105,13 +105,13 @@ Your wording will differ from the examples, because a model writes the prompts a
 
 ## What has been tested
 
-Last updated 29 December 2026.
+Last updated 30 December 2026.
 
 | Lab | Status |
 |---|---|
-| Security Patch | Completed in Kiro by an AI agent following the page, and rechecked by a second agent. Two wording fixes were made afterwards. No command or reply changed. |
-| MVP | Completed in Kiro by an AI agent following the page (18 of 18 stages, 41 of 41 tests, 2 h 23 min, 840 credits), and rechecked by a second agent. Four text fixes were made afterwards and have not been rerun. |
-| Payments Security | A full run followed the page to `Status: Completed` and passed independent review (269 credits). Text fixes were made afterwards; the tests-first reply at gate 3.5 has not been typed in this lab. |
+| Security Patch | A full run by an AI agent followed the published page to `Status: Completed` (5 of 5 stages, 7 of 7 tests, 244 credits) and passed independent review. Text fixes were made afterwards. No command or reply changed. |
+| MVP | An AI agent followed the published page to `Status: Completed` (18 of 18 stages, 30 of 30 tests, 2 h 16 min, 748.5 credits), and a second agent rechecked it. The commit block in section 6.5 failed in that run. It was fixed and tested on copies of that lab. The new 6.5 gate reply has not been typed in Kiro, and other text changed too. |
+| Payments Security | Completed in Kiro by an AI agent following the published page (5 of 5 stages, 26 of 26 tests, 68 min, 248 credits), and rechecked by a second agent. Small text fixes were made afterwards. No command or reply changed. |
 
 What this does not cover: no human learner has been timed, every run was on macOS with one model, and first-time Kiro permission prompts were not tested.
 

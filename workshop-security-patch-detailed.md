@@ -23,7 +23,7 @@ You can finish this lab alone using only this page. Everything runs on `127.0.0.
 | Reserve for recovery | 20 min |
 | **Total** | **180 min** |
 
-Installing tools or getting account access is not included. Our runs used about 185 to 216 Kiro credits each, so check your allowance first.
+Installing tools or getting account access is not included. Our runs used about 185 to 245 Kiro credits each. Each extra round of changes adds to that, so check your allowance first and keep some in reserve.
 
 **Terms.** *NFR*: non-functional requirement, such as a security or compatibility rule. *CD*: continuous deployment, the automation that ships a build. *Gate*: a point where Kiro stops for your approval. *Baseline*: the app before your change. *Candidate*: the app after it.
 
@@ -173,7 +173,7 @@ Expect `0 problems`. Then paste the kickoff as one message:
 
 Kiro works for several minutes at a time. `1 agent running` means it is busy, so wait. It needs you when it shows numbered choices or asks permission to use a tool.
 
-**Tool permissions.** Expect requests such as running `node --test` or `git diff`, or editing `server.cjs` and `server.test.cjs`. Read each request first. Allow it once if it matches the current stage and stays inside the lab folder. We have not tested these prompts on a clean Kiro profile, so you may see more of them, or different wording, than we did.
+**Tool permissions.** You may see requests such as running `node --test` or `git diff`, or editing `server.cjs` and `server.test.cjs`. Read each request first. Allow it once if it matches the current stage and stays inside the lab folder. We have not tested these prompts on a clean Kiro profile, so you may see more of them, or different wording, than we did. In our last run Kiro asked for none after we trusted the workspace, so do not rely on these prompts as a safety check.
 
 **Three kinds of approval.** Do not mix them up:
 
@@ -209,18 +209,20 @@ Recheck both files. When both pass that test, reply `Approve`.
 
 #### Gate 2.3 Requirements Analysis
 
-Choose **Guide me** when Kiro asks how you want to answer. Questions vary from run to run. Answer from the [header policy](#header-policy-for-this-lab). These were ours:
+Choose **Guide me** when Kiro asks how you want to answer. Questions vary from run to run. Answer from the [header policy](#header-policy-for-this-lab). These came up in our runs:
 
 | Question | Our answer | Reason |
 |---|---|---|
 | How should the error response be checked? | A failing route registered only in the test file. | It proves the 500 case without adding behavior to the app. |
 | What should the 404 test pin besides the headers? | Also the media type. | The default page text belongs to Express. |
+| How exact should the Content-Type check be? | The full measured value, including the charset. | The media type must stay exactly the same. |
+| Should the 500 page body change? | No, only the headers. | The body is outside this ticket. |
 
 | | |
 |---|---|
 | **SE action** | Read `requirements.md` and every review finding Kiro lists. |
 | **QA check** | Each header is a separate, exact check on `/health`, `/about`, the 404 and the 500. Status, full media type and body are preserved. Only `server.cjs` and `server.test.cjs` change. |
-| **Block if** | A response from the policy is missing, or a requirement cannot be tested as written. |
+| **Block if** | A response from the policy is missing, or a requirement about the header policy cannot be tested as written. |
 
 **Worked example of a blocked gate.** Our reviewer raised one Major finding, R-01: the draft said *every* new check must fail before the patch. That is impossible, because the 404 page already sends `nosniff`.
 
@@ -242,7 +244,7 @@ A finding *affects the policy* if a required header, response or preserved behav
 
 Do not reply "Approve, but fix …". Kiro moves to the next stage at once and does not show the gate again. If you already did, open the file and check that the fix was made.
 
-**If a finding says a requirement cannot be tested as written,** the **Block if** rule wins, even when the finding is Minor. The one exception is when you have run the check exactly as written, or can run it now. Record the command and result in your worksheet, then accept the finding.
+**If a finding says a requirement cannot be tested as written,** first ask whether the requirement is about the header policy: a required header, a listed response, or the preserved status, media type and body. If it is, request changes, even when the finding is Minor. The one exception is when you have run the check exactly as written, or can run it now: record the command and result in your worksheet, then accept the finding. If the requirement is about something else, such as performance or record-keeping, treat it as an ordinary Minor and accept it with your reason.
 
 ### Phase 3 — Construction · 45 minutes
 
@@ -261,6 +263,8 @@ Questions and their order vary, so read the options before you copy this. When K
 If Kiro asks what to put in the performance, scalability or other non-security documents, choose the option that means no change from the baseline.
 
 If Kiro asks about stack traces on the error page, keep them as they are and record the risk. Changing the error body is outside this ticket.
+
+Kiro may ask about test details instead. Keep the error output that the deliberate 500 prints during the tests, and check that the header equals exactly `nosniff`.
 
 | | |
 |---|---|
@@ -528,6 +532,8 @@ Your evidence is in `$EVID`. Kiro's records are in `$LAB/aidlc/spaces/default/in
 The expected outputs on this page come from a live Kiro run that reached `Status: Completed`. An AI test operator typed the learner's replies. The kickoff on this page now also names the 500 test; in that run it was added at gate 2.3 instead.
 
 Later, another AI agent followed this page as a learner and reached `Status: Completed` with about 185 credits. A second agent rechecked the result. Two wording fixes were made after that run. No command or reply changed.
+
+A later run by another AI agent followed the published page to `Status: Completed`, 5 of 5 stages, with about 244 credits and 47 minutes from kickoff to finish. A second agent rechecked it. Text fixes were made after that run. No command or reply changed.
 
 - [Gate record, final status and all three finishes](workshop-runs/captures/security-patch-live-finish.md)
 - [Before and after checks, candidate and rollback responses](workshop-runs/captures/security-patch-live-checks.txt)
